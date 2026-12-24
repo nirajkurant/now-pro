@@ -650,6 +650,14 @@ html, body {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.ai-status.is-active {
+  color: var(--good);
+  font-weight: 750;
+}
+.ai-status.is-error {
+  color: var(--bad);
+  font-weight: 750;
+}
 
 /* File Preview */
 .ai-file-preview {
@@ -717,6 +725,67 @@ html, body, .ai-app, .ai-header, .ai-body, .ai-composer-wrap, .ai-composer-bar, 
   color: var(--p);
   font-weight: 800;
 }
+
+
+.chat-foot-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ai-pdf-btn {
+  border: 1px solid color-mix(in srgb, var(--p) 35%, var(--line));
+  background: color-mix(in srgb, var(--p) 10%, transparent);
+  color: var(--p);
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.15s;
+}
+.ai-pdf-btn:hover {
+  background: var(--p);
+  color: #fff;
+}
+.ai-pdf-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.ai-pdf-overlay.show { display: flex; }
+.ai-pdf-modal {
+  width: min(100%, 380px);
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+}
+.ai-pdf-modal h3 { font-size: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+.ai-pdf-field { margin-bottom: 12px; }
+.ai-pdf-field label { display: block; font-size: 11.5px; font-weight: 750; color: var(--muted); margin-bottom: 5px; }
+.ai-pdf-field select {
+  width: 100%; height: 40px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--soft); color: var(--text); padding: 0 10px; font: inherit; font-size: 13px;
+}
+.ai-pdf-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.ai-pdf-actions button {
+  height: 40px; border-radius: 10px; border: 1px solid var(--line); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+}
+.ai-pdf-cancel { background: var(--soft); color: var(--text); }
+.ai-pdf-generate { background: linear-gradient(135deg, var(--p), var(--p2)); color: #fff; border: 0 !important; }
+.ai-mic-note { font-size: 12.5px; line-height: 1.55; color: var(--muted); margin-bottom: 10px; }
+.ai-mic-steps { font-size: 12px; line-height: 1.55; color: var(--text); background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; margin-bottom: 12px; }
 
 </style>
 </head>
@@ -792,6 +861,53 @@ html, body, .ai-app, .ai-header, .ai-body, .ai-composer-wrap, .ai-composer-bar, 
       <span class="ai-secure" style="flex-shrink:0">🔒 Private &amp; Secure</span>
     </div>
   </footer>
+</div>
+
+<!-- PDF Export Modal -->
+<div class="ai-pdf-overlay" id="aiPdfOverlay" aria-hidden="true">
+  <div class="ai-pdf-modal" role="dialog" aria-modal="true" aria-labelledby="aiPdfModalTitle">
+    <h3>
+      <span id="aiPdfModalTitle">📄 Export Answer as PDF</span>
+      <button type="button" class="ai-close-btn" id="aiPdfCloseX" aria-label="Close" style="width:28px;height:28px;font-size:13px">✕</button>
+    </h3>
+    <div class="ai-pdf-field">
+      <label for="aiPdfSize">Page Size</label>
+      <select id="aiPdfSize">
+        <option value="A4" selected>A4 (210 × 297 mm)</option>
+        <option value="Letter">Letter (216 × 279 mm)</option>
+        <option value="A5">A5 (148 × 210 mm)</option>
+        <option value="Legal">Legal (216 × 356 mm)</option>
+        <option value="Mobile">Mobile (108 × 192 mm)</option>
+      </select>
+    </div>
+    <div class="ai-pdf-field">
+      <label for="aiPdfOrient">Orientation / Ratio</label>
+      <select id="aiPdfOrient">
+        <option value="portrait" selected>Portrait (Vertical)</option>
+        <option value="landscape">Landscape (Horizontal)</option>
+      </select>
+    </div>
+    <div class="ai-pdf-actions">
+      <button type="button" class="ai-pdf-cancel" id="aiPdfCancel">Cancel</button>
+      <button type="button" class="ai-pdf-generate" id="aiPdfConfirm">🖨️ Save PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- Microphone Permission Helper Modal -->
+<div class="ai-pdf-overlay" id="aiMicOverlay" aria-hidden="true">
+  <div class="ai-pdf-modal" role="dialog" aria-modal="true" aria-labelledby="aiMicModalTitle">
+    <h3>
+      <span id="aiMicModalTitle">🎙️ Microphone Permission</span>
+      <button type="button" class="ai-close-btn" id="aiMicCloseX" aria-label="Close" style="width:28px;height:28px;font-size:13px">✕</button>
+    </h3>
+    <p class="ai-mic-note" id="aiMicModalDesc"></p>
+    <div class="ai-mic-steps" id="aiMicModalSteps"></div>
+    <div class="ai-pdf-actions">
+      <button type="button" class="ai-pdf-cancel" id="aiMicCancel">Close</button>
+      <button type="button" class="ai-pdf-generate" id="aiMicRetry">🎙️ Allow / Try Again</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -2195,16 +2311,129 @@ html, body, .ai-app, .ai-header, .ai-body, .ai-composer-wrap, .ai-composer-bar, 
     if (!msg) return;
     var body = msg.querySelector('.chat-body');
     if (!body) return;
-    var text = body.innerText || body.textContent || '';
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function(){
-        var t = I18N[currentLang] || I18N.en;
-        btn.textContent = t.copied;
-        setTimeout(function(){ btn.textContent = t.copy; }, 2000);
-      });
+    var text = (body.innerText || body.textContent || '').trim();
+    if (!text) return;
+
+    function onCopied() {
+      var t = I18N[currentLang] || I18N.en;
+      btn.textContent = t.copied;
+      setTimeout(function(){ btn.textContent = t.copy; }, 2000);
+    }
+
+    function fallbackCopy() {
+      var ok = false;
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:-9999px;width:2em;height:2em;padding:0;border:0;outline:none;background:transparent;opacity:0;font-size:16px;-webkit-user-select:text;user-select:text;';
+      document.body.appendChild(ta);
+      try {
+        ta.focus({ preventScroll: true });
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        ok = document.execCommand('copy');
+      } catch(e) {
+        ok = false;
+      } finally {
+        document.body.removeChild(ta);
+      }
+      if (ok) {
+        onCopied();
+      } else {
+        setStatus(currentLang === 'hi' ? 'कॉपी नहीं हो सका, कृपया टेक्स्ट को मैन्युअल सेलेक्ट करके कॉपी करें।' : 'Copy blocked by browser; please select and copy manually.');
+      }
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(onCopied, fallbackCopy);
+    } else {
+      fallbackCopy();
     }
   }
   window.aiCopyAnswer = copyAnswer;
+
+  // PDF Export (Uses native browser print-to-PDF so Devanagari/Indic fonts, formatting, watermark & clickable URLs render crisply)
+  var activePdfMsg = null;
+  function getAiChatUrl() {
+    try {
+      var u = (window.parent && window.parent !== window && window.parent.location && /^https?:$/.test(window.parent.location.protocol))
+        ? window.parent.location.origin + '/?tool=ai'
+        : 'https://sellzon.in/';
+      return u;
+    } catch(e) {
+      return 'https://sellzon.in/';
+    }
+  }
+  function openPdfModal(btn) {
+    activePdfMsg = btn ? btn.closest('.ai-chat-msg') : null;
+    if (!activePdfMsg) return;
+    var ov = $('aiPdfOverlay');
+    if (ov) { ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false'); }
+  }
+  function closePdfModal() {
+    var ov = $('aiPdfOverlay');
+    if (ov) { ov.classList.remove('show'); ov.setAttribute('aria-hidden', 'true'); }
+  }
+  function generatePdfFromModal() {
+    if (!activePdfMsg) return;
+    var bodyEl = activePdfMsg.querySelector('.chat-body');
+    if (!bodyEl) return;
+    var size = ($('aiPdfSize') && $('aiPdfSize').value) || 'A4';
+    var orient = ($('aiPdfOrient') && $('aiPdfOrient').value) || 'portrait';
+    var pageRule = size === 'Mobile'
+      ? (orient === 'landscape' ? '192mm 108mm' : '108mm 192mm')
+      : (size + ' ' + orient);
+    var chatUrl = getAiChatUrl();
+    var answerHtml = bodyEl.innerHTML;
+    var qEl = activePdfMsg.previousElementSibling;
+    var qHtml = (qEl && qEl.classList.contains('user'))
+      ? '<div class="pdf-q"><strong>Q:</strong> ' + escapeHtml((qEl.querySelector('.chat-text') || qEl).innerText.trim()) + '</div>'
+      : '';
+    var win = window.open('', '_blank', 'width=800,height=900');
+    if (!win) {
+      setStatus('Popup blocked! Allow popups to save PDF.');
+      closePdfModal();
+      return;
+    }
+    var docHtml = '<!DOCTYPE html><html lang="' + escapeHtml(currentLang) + '"><head><meta charset="utf-8">'
+      + '<title>NowPro AI Answer</title>'
+      + '<style>'
+      + '@page{size:' + pageRule + ';margin:16mm 14mm 18mm 14mm;}'
+      + '*{box-sizing:border-box;}'
+      + 'body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif;color:#111827;margin:0;padding:0;line-height:1.65;font-size:13px;}'
+      + '.pdf-watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-32deg);font-size:64px;font-weight:900;letter-spacing:6px;color:rgba(79,70,229,0.065);pointer-events:none;z-index:0;white-space:nowrap;}'
+      + '.pdf-content{position:relative;z-index:1;}'
+      + '.pdf-header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #4f46e5;padding-bottom:8px;margin-bottom:14px;}'
+      + '.pdf-brand{font-size:20px;font-weight:900;color:#4f46e5;letter-spacing:-0.5px;}'
+      + '.pdf-meta{font-size:10px;color:#64748b;}'
+      + '.pdf-q{background:#eef2ff;border-left:4px solid #4f46e5;padding:8px 12px;border-radius:6px;margin-bottom:14px;font-size:13px;}'
+      + '.pdf-body p{margin:0 0 8px;}'
+      + '.pdf-body ul,.pdf-body ol{padding-left:20px;margin:6px 0;}'
+      + '.pdf-body li{margin-bottom:4px;}'
+      + '.pdf-body code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-family:monospace;font-size:0.92em;}'
+      + '.pdf-body pre{background:#f8fafc;border:1px solid #cbd5e1;padding:10px;border-radius:8px;overflow-x:auto;font-family:monospace;font-size:11.5px;}'
+      + '.pdf-body table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12px;}'
+      + '.pdf-body th,.pdf-body td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;}'
+      + '.pdf-body th{background:#eef2ff;color:#312e81;}'
+      + '.pdf-footer{position:fixed;bottom:0;left:0;right:0;border-top:1px solid #e2e8f0;padding-top:5px;font-size:10px;color:#64748b;display:flex;justify-content:space-between;background:#fff;}'
+      + '.pdf-footer a{color:#4f46e5;text-decoration:none;font-weight:700;}'
+      + '</style></head><body>'
+      + '<div class="pdf-watermark">NowPro</div>'
+      + '<div class="pdf-content">'
+      + '<div class="pdf-header"><div class="pdf-brand">NowPro</div><div class="pdf-meta">AI Question Answer • ' + escapeHtml(new Date().toLocaleDateString('en-IN')) + '</div></div>'
+      + qHtml
+      + '<div class="pdf-body">' + answerHtml + '</div>'
+      + '</div>'
+      + '<div class="pdf-footer"><span>Generated by NowPro AI</span><a href="' + escapeHtml(chatUrl) + '" target="_blank" rel="noopener">' + escapeHtml(chatUrl) + '</a></div>'
+      + '<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script>'
+      + '</body></html>';
+    win.document.open();
+    win.document.write(docHtml);
+    win.document.close();
+    closePdfModal();
+  }
+  window.aiOpenPdfModal = openPdfModal;
+
 
   function addUserMessage(text, imageSrc) {
     var thread = $('aiChatThread');
@@ -2258,7 +2487,7 @@ html, body, .ai-app, .ai-header, .ai-body, .ai-composer-wrap, .ai-composer-bar, 
 
     var foot = document.createElement('div');
     foot.className = 'chat-foot';
-    foot.innerHTML = '<span>' + t.instant + '</span><button type="button" class="ai-copy-btn" onclick="aiCopyAnswer(this)">' + t.copy + '</button>';
+    foot.innerHTML = '<span>' + t.instant + '</span><span class="chat-foot-actions"><button type="button" class="ai-copy-btn" onclick="aiCopyAnswer(this)">' + t.copy + '</button><button type="button" class="ai-pdf-btn" onclick="aiOpenPdfModal(this)">📄 PDF</button></span>';
 
     bubble.append(head, body, foot);
     thread.appendChild(bubble);
@@ -2338,12 +2567,18 @@ html, body, .ai-app, .ai-header, .ai-body, .ai-composer-wrap, .ai-composer-bar, 
     setStatus(t.statusDefault);
   }
 
-  function setStatus(msg) {
+  function setStatus(msg, state) {
     var el = $('aiStatus');
-    if (el) el.textContent = msg;
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.toggle('is-active', state === 'active');
+    el.classList.toggle('is-error', state === 'error');
   }
 
   // Voice Search (Speech to Text)
+  var voiceBaseText = '';
+  var voiceHadError = false;
+
   function getSpeechLang() {
     var map = {
       'hi': 'hi-IN', 'en': 'en-IN', 'bn': 'bn-IN', 'mr': 'mr-IN',
@@ -2352,10 +2587,7 @@ html, body, .ai-app, .ai-header, .ai-body, .ai-composer-wrap, .ai-composer-bar, 
     return map[currentLang] || 'en-IN';
   }
 
-  function stopVoice() {
-    if (speechRecognizer) {
-      try { speechRecognizer.stop(); } catch(e){}
-    }
+  function resetVoiceUI() {
     isListening = false;
     var btn = $('aiVoiceBtn');
     if (btn) {
@@ -2364,55 +2596,205 @@ html, body, .ai-app, .ai-header, .ai-body, .ai-composer-wrap, .ai-composer-bar, 
     }
   }
 
-  function toggleVoice() {
-    if (isListening) {
-      stopVoice();
-      return;
+  function stopVoice(abortNow) {
+    var rec = speechRecognizer;
+    speechRecognizer = null;
+    if (rec) {
+      rec.onstart = rec.onresult = rec.onerror = rec.onend = null;
+      try {
+        if (abortNow && typeof rec.abort === 'function') rec.abort();
+        else rec.stop();
+      } catch(e){}
     }
-    var SpeechAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
-    var t = I18N[currentLang] || I18N.en;
-    if (!SpeechAPI) {
-      setStatus(currentLang === 'hi' ? 'आपके ब्राउज़र में आवाज़ इनपुट समर्थित नहीं है।' : 'Voice input is not supported in this browser.');
-      return;
-    }
-    try {
-      speechRecognizer = new SpeechAPI();
-      speechRecognizer.lang = getSpeechLang();
-      speechRecognizer.interimResults = true;
-      speechRecognizer.continuous = false;
+    resetVoiceUI();
+  }
 
-      speechRecognizer.onstart = function(){
+  function openMicPermissionModal(reason) {
+    var ov = $('aiMicOverlay');
+    if (!ov) return;
+    var isHi = (currentLang === 'hi');
+    var titleEl = $('aiMicModalTitle');
+    var descEl = $('aiMicModalDesc');
+    var stepsEl = $('aiMicModalSteps');
+    var cancelEl = $('aiMicCancel');
+    var retryEl = $('aiMicRetry');
+
+    if (titleEl) titleEl.textContent = isHi ? '🎙️ माइक्रोफ़ोन अनुमति चाहिए' : '🎙️ Microphone Permission Needed';
+    if (cancelEl) cancelEl.textContent = isHi ? 'बंद करें' : 'Close';
+    if (retryEl) retryEl.textContent = isHi ? '🎙️ फिर से प्रयास करें' : '🎙️ Allow / Try Again';
+
+    if (reason === 'insecure') {
+      if (descEl) descEl.textContent = isHi
+        ? 'यह पेज अभी लोकल फ़ाइल / बिना HTTPS के खुला है, इसलिए ब्राउज़र माइक्रोफ़ोन पॉपअप ब्लॉक करता है।'
+        : 'This page is opened from a local/non-HTTPS URL, so the browser blocks the microphone prompt.';
+      if (stepsEl) stepsEl.innerHTML = isHi
+        ? '1. वेबसाइट को <strong>https://sellzon.in/</strong> पर खोलें।<br>2. फिर 🎙️ बटन दबाएँ और <strong>Allow</strong> चुनें।'
+        : '1. Open the website over <strong>https://sellzon.in/</strong>.<br>2. Tap the 🎙️ button and choose <strong>Allow</strong>.';
+    } else {
+      if (descEl) descEl.textContent = isHi
+        ? 'माइक्रोफ़ोन की अनुमति अभी ब्लॉक है। ब्राउज़र सुरक्षा के कारण एक बार Block होने पर सिस्टम पॉपअप अपने-आप दोबारा नहीं खुलता।'
+        : 'Microphone access is currently blocked. Once blocked, browsers do not re-show the system popup automatically.';
+      if (stepsEl) stepsEl.innerHTML = isHi
+        ? '1. ब्राउज़र के ऊपर एड्रेस बार में <strong>🔒 या ⚙️ आइकन</strong> पर टैप करें।<br>2. <strong>Permissions → Microphone → Allow</strong> चुनें।<br>3. नीचे <strong>फिर से प्रयास करें</strong> दबाएँ।'
+        : '1. Tap the <strong>🔒 or ⚙️ icon</strong> in your browser address bar.<br>2. Open <strong>Permissions → Microphone → Allow</strong>.<br>3. Tap <strong>Allow / Try Again</strong> below.';
+    }
+    ov.classList.add('show');
+    ov.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeMicPermissionModal() {
+    var ov = $('aiMicOverlay');
+    if (ov) {
+      ov.classList.remove('show');
+      ov.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function startSpeechRecognition() {
+    var t = I18N[currentLang] || I18N.en;
+    var SpeechAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechAPI) {
+      setStatus(currentLang === 'hi' ? 'इस ब्राउज़र में वॉइस इनपुट सपोर्ट नहीं है।' : 'Voice input is not supported in this browser.', 'error');
+      return;
+    }
+
+    stopVoice(true);
+    voiceHadError = false;
+    var inpEl = $('aiInput');
+    voiceBaseText = (inpEl && inpEl.value) ? inpEl.value.trim() : '';
+
+    try {
+      var rec = new SpeechAPI();
+      speechRecognizer = rec;
+      rec.lang = getSpeechLang();
+      rec.interimResults = true;
+      rec.continuous = false;
+      rec.maxAlternatives = 1;
+
+      isListening = true;
+      var btn = $('aiVoiceBtn');
+      if (btn) {
+        btn.classList.add('listening');
+        btn.innerHTML = '<span id="aiMicIcon">⏹</span>';
+      }
+      setStatus(t.listening, 'active');
+
+      rec.onstart = function(){
+        if (speechRecognizer !== rec) return;
         isListening = true;
-        var btn = $('aiVoiceBtn');
-        if (btn) {
-          btn.classList.add('listening');
-          btn.innerHTML = '<span id="aiMicIcon">⏹</span>';
-        }
-        setStatus(t.listening);
+        setStatus(t.listening, 'active');
       };
-      speechRecognizer.onresult = function(ev){
-        var text = '';
-        for (var i = 0; i < ev.results.length; i++) text += ev.results[i][0].transcript;
+
+      rec.onresult = function(ev){
+        if (speechRecognizer !== rec) return;
+        var fullFinal = '';
+        var fullInterim = '';
+        for (var i = 0; i < ev.results.length; i++) {
+          var res = ev.results[i];
+          var seg = (res && res[0] && res[0].transcript) ? res[0].transcript.trim() : '';
+          if (!seg) continue;
+          if (res.isFinal) {
+            if (fullFinal && seg.toLowerCase().indexOf(fullFinal.toLowerCase()) === 0) {
+              fullFinal = seg;
+            } else {
+              fullFinal = fullFinal ? (fullFinal + ' ' + seg) : seg;
+            }
+          } else {
+            fullInterim = seg;
+          }
+        }
+        var spoken = (fullFinal && fullInterim) ? (fullFinal + ' ' + fullInterim) : (fullFinal || fullInterim);
+        var combined = (voiceBaseText && spoken) ? (voiceBaseText + ' ' + spoken) : (voiceBaseText || spoken);
         var inp = $('aiInput');
         if (inp) {
-          inp.value = text;
+          inp.value = combined;
           inp.style.height = 'auto';
           inp.style.height = Math.min(inp.scrollHeight, 110) + 'px';
         }
       };
-      speechRecognizer.onerror = function(ev){
-        stopVoice();
-        if (ev.error === 'not-allowed') setStatus(t.micDenied);
-        else if (ev.error === 'no-speech') setStatus(t.noSpeech);
-        else setStatus('Voice error: ' + ev.error);
+
+      rec.onerror = function(ev){
+        if (speechRecognizer !== rec) return;
+        voiceHadError = true;
+        stopVoice(true);
+        var err = ev && ev.error ? ev.error : 'unknown';
+        if (err === 'not-allowed' || err === 'service-not-allowed') {
+          setStatus(t.micDenied, 'error');
+          openMicPermissionModal('denied');
+        } else if (err === 'no-speech') {
+          setStatus(t.noSpeech, 'error');
+        } else if (err === 'audio-capture') {
+          setStatus(currentLang === 'hi' ? 'माइक्रोफ़ोन नहीं मिला या किसी अन्य ऐप में व्यस्त है।' : 'No microphone found or mic is busy.', 'error');
+        } else if (err === 'network') {
+          setStatus(currentLang === 'hi' ? 'वॉइस टाइपिंग के लिए इंटरनेट कनेक्शन ज़रूरी है।' : 'Internet connection required for voice input.', 'error');
+        } else if (err !== 'aborted') {
+          setStatus('Voice error: ' + err, 'error');
+        }
       };
-      speechRecognizer.onend = function(){
-        stopVoice();
+
+      rec.onend = function(){
+        if (speechRecognizer !== rec) return;
+        speechRecognizer = null;
+        resetVoiceUI();
+        if (!voiceHadError) setStatus(t.statusDefault);
+        var inp = $('aiInput');
+        if (inp && inp.value) inp.focus();
       };
-      speechRecognizer.start();
+
+      rec.start();
     } catch(err) {
-      stopVoice();
-      setStatus('Could not start microphone.');
+      voiceHadError = true;
+      stopVoice(true);
+      setStatus(currentLang === 'hi' ? 'माइक्रोफ़ोन शुरू नहीं हो सका।' : 'Could not start microphone.', 'error');
+    }
+  }
+
+  function toggleVoice() {
+    var t = I18N[currentLang] || I18N.en;
+    if (isListening || speechRecognizer) {
+      stopVoice(false);
+      setStatus(t.statusDefault);
+      return;
+    }
+
+    var SpeechAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechAPI) {
+      setStatus(currentLang === 'hi' ? 'इस ब्राउज़र में वॉइस इनपुट सपोर्ट नहीं है।' : 'Voice input is not supported in this browser.', 'error');
+      return;
+    }
+
+    if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+      setStatus(currentLang === 'hi'
+        ? 'वॉइस इनपुट केवल HTTPS साइट (sellzon.in) पर काम करता है।'
+        : 'Voice input requires HTTPS (e.g. sellzon.in).', 'error');
+      openMicPermissionModal('insecure');
+      return;
+    }
+
+    // Explicitly request microphone access via getUserMedia first so the browser's
+    // native permission popup triggers reliably when permission is in 'prompt' state.
+    if (navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function') {
+      setStatus(currentLang === 'hi' ? 'माइक्रोफ़ोन अनुमति जाँच रहे हैं…' : 'Requesting microphone permission…', 'active');
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+        try {
+          stream.getTracks().forEach(function(tr) { tr.stop(); });
+        } catch(e) {}
+        closeMicPermissionModal();
+        startSpeechRecognition();
+      }).catch(function(err) {
+        var name = err && err.name ? err.name : '';
+        if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError') {
+          setStatus(t.micDenied, 'error');
+          openMicPermissionModal('denied');
+        } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+          setStatus(currentLang === 'hi' ? 'डिवाइस में माइक्रोफ़ोन नहीं मिला।' : 'No microphone detected on this device.', 'error');
+        } else {
+          // Fallback directly to SpeechRecognition if getUserMedia had a non-permission issue
+          startSpeechRecognition();
+        }
+      });
+    } else {
+      startSpeechRecognition();
     }
   }
 
@@ -2642,6 +3024,14 @@ html, body, .ai-app, .ai-header, .ai-body, .ai-composer-wrap, .ai-composer-bar, 
   // Bind Event Listeners
   function bindUI() {
     $('aiRotateBtn').onclick = rotateSuggestions;
+    if ($('aiPdfCloseX')) $('aiPdfCloseX').onclick = closePdfModal;
+    if ($('aiPdfCancel')) $('aiPdfCancel').onclick = closePdfModal;
+    if ($('aiPdfConfirm')) $('aiPdfConfirm').onclick = generatePdfFromModal;
+    if ($('aiPdfOverlay')) $('aiPdfOverlay').onclick = function(e){ if (e.target === this) closePdfModal(); };
+    if ($('aiMicCloseX')) $('aiMicCloseX').onclick = closeMicPermissionModal;
+    if ($('aiMicCancel')) $('aiMicCancel').onclick = closeMicPermissionModal;
+    if ($('aiMicOverlay')) $('aiMicOverlay').onclick = function(e){ if (e.target === this) closeMicPermissionModal(); };
+    if ($('aiMicRetry')) $('aiMicRetry').onclick = function(){ closeMicPermissionModal(); toggleVoice(); };
     $('aiClearBtn').onclick = clearChat;
     $('aiCloseBtn').onclick = closeApp;
     $('aiSendBtn').onclick = sendQuestion;
@@ -2669,6 +3059,10 @@ html, body, .ai-app, .ai-header, .ai-body, .ai-composer-wrap, .ai-composer-bar, 
     document.addEventListener('keydown', function(e){
       if (e.key === 'Escape') {
         e.preventDefault();
+        var micOv = $('aiMicOverlay');
+        var pdfOv = $('aiPdfOverlay');
+        if (micOv && micOv.classList.contains('show')) { closeMicPermissionModal(); return; }
+        if (pdfOv && pdfOv.classList.contains('show')) { closePdfModal(); return; }
         closeApp();
       }
     });
