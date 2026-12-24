@@ -20,59 +20,29 @@
   --folder-pad:16px;
   --folder-radius:22px;
 }
-body.dark{
-  --bg:#0b1020;
-  --card:#111827;
-  --soft:#1b2638;
-  --text:#f8fafc;
-  --muted:#94a3b8;
-  --line:#273449;
-  --p:#818cf8;
-  --p2:#a855f7;
-  color-scheme:dark;
-}
 *{box-sizing:border-box}
 html,body{
   margin:0;
   padding:0;
   width:100%;
-  height:auto;
-  min-height:100%;
+  height:auto !important;
+  min-height:0 !important;
   background:var(--bg);
   color:var(--text);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-html{
-  height:auto;
-  min-height:100%;
-  overflow-y:auto;
-  overscroll-behavior-y:auto;
   -webkit-text-size-adjust:100%;
-}
-body{
-  height:auto !important;
-  min-height:100vh;
-  min-height:100dvh;
-  overflow-y:auto !important;
   overflow-x:hidden;
-  overscroll-behavior-y:auto;
-  -webkit-overflow-scrolling:touch;
-  touch-action:pan-y pinch-zoom;
-}
-.learning-root{
-  height:auto;
-  min-height:100vh;
-  min-height:100dvh;
-  overflow:visible;
-  touch-action:pan-y pinch-zoom;
+  overflow-y:hidden;
 }
 [hidden]{display:none!important}
 .learning-root{
   width:100%;
-  min-height:100%;
+  height:auto;
+  min-height:0;
   padding:2px 0 16px;
+  overflow:visible;
+  touch-action:pan-y pinch-zoom;
 }
 .card{
   background:var(--card);
@@ -93,10 +63,6 @@ body{
   box-shadow:var(--shadow);
   overflow:hidden;
   min-width:0;
-}
-body.dark .folder-card{
-  background:linear-gradient(145deg,#121b2d,#0b1220);
-  border-color:#2b3a52;
 }
 .folder-card:before{
   content:"";
@@ -186,10 +152,6 @@ body.dark .folder-card{
   overflow-wrap:anywhere;
   transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
 }
-body.dark .mod{
-  background:linear-gradient(145deg,#172236,#0f1828);
-  border-color:color-mix(in srgb,var(--mod-accent,#6366f1) 35%,#334155);
-}
 .mod:before{
   content:"";
   position:absolute;
@@ -225,9 +187,6 @@ body.dark .mod{
   border:1px solid var(--line);
   color:var(--mod-accent,#6366f1);
   margin-bottom:6px;
-}
-body.dark .mod>span{
-  background:rgba(255,255,255,.06);
 }
 .mod b{
   display:block;
@@ -318,7 +277,6 @@ body.dark .mod>span{
 }
 .cb-learning-range-card,.cb-learning-table-focus{
   touch-action:pan-y;
-
   padding:13px;
   border:1px solid var(--line);
   border-radius:16px;
@@ -368,7 +326,7 @@ body.dark .mod>span{
   grid-template-columns:repeat(5,minmax(0,1fr));
   gap:7px;
 }
-.cb-learning-range,.cb-learning-table-chip{
+.cb-learning-range,.cb-learning-table-chip, .cb-learning-power-range{
   min-height:40px;
   border:1px solid var(--line);
   border-radius:12px;
@@ -377,24 +335,69 @@ body.dark .mod>span{
   font-weight:900;
   cursor:pointer;
 }
-.cb-learning-range.active,.cb-learning-table-chip.active{
+.cb-learning-range, .cb-learning-power-range{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.cb-learning-range.active,.cb-learning-table-chip.active, .cb-learning-power-range.active{
   border-color:transparent;
   background:linear-gradient(135deg,var(--p),var(--p2));
   color:#fff;
   box-shadow:0 7px 18px rgba(79,70,229,.22);
 }
-/* Selected range gets the compact circular check shown in the reference UI. */
-.cb-learning-range{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;}
-.cb-learning-range.active::after{content:'✓';display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex:0 0 18px;border-radius:50%;background:rgba(255,255,255,.96);color:#7c3aed;font-size:12px;font-weight:1000;line-height:1;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 10px rgba(255,255,255,.25);}
-.cb-learning-range:focus-visible{outline:2px solid #67e8f9;outline-offset:3px;}
+.cb-learning-range.active::after, .cb-learning-power-range.active::after{
+  content:'✓';
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:18px;
+  height:18px;
+  flex:0 0 18px;
+  border-radius:50%;
+  background:rgba(255,255,255,.96);
+  color:#7c3aed;
+  font-size:12px;
+  font-weight:1000;
+  line-height:1;
+  box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 10px rgba(255,255,255,.25);
+}
 .cb-learning-table-picker{
   display:grid;
   grid-template-columns:repeat(10,minmax(0,1fr));
   gap:7px;
 }
 .cb-learning-table-chip{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
   min-height:38px;
   font-size:12px;
+  padding:5px 7px;
+}
+.cb-learning-table-chip.active{
+  padding-right:20px;
+}
+.cb-learning-table-chip.active::after{
+  content:'✓';
+  position:absolute;
+  top:3px;
+  right:3px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:#fff;
+  color:#7c3aed;
+  font-size:10px;
+  font-weight:1000;
+  line-height:1;
+  box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 8px rgba(255,255,255,.28);
 }
 .cb-learning-focus-title{
   display:flex;
@@ -422,11 +425,13 @@ body.dark .mod>span{
   gap:7px;
 }
 .cb-learning-multiple{
-  display:flex;
+  display:grid;
+  grid-template-columns:max-content 24px minmax(76px,max-content);
+  justify-content:start;
   align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  padding:9px 11px;
+  column-gap:22px;
+  padding:8px 18px 8px 15px;
+  min-height:38px;
   border:1px solid var(--line);
   border-radius:12px;
   background:var(--soft);
@@ -434,22 +439,34 @@ body.dark .mod>span{
   font-weight:850;
   font-size:13px;
 }
+.cb-learning-multiple::after{
+  content:'=';
+  grid-column:2;
+  grid-row:1;
+  color:var(--muted);
+  font-weight:800;
+  text-align:center;
+}
+.cb-learning-multiple span{
+  grid-column:1;
+  grid-row:1;
+  white-space:nowrap;
+}
 .cb-learning-multiple strong{
+  grid-column:3;
+  grid-row:1;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-width:48px;
-  padding:5px 10px;
+  min-width:60px;
+  padding:6px 13px;
   border-radius:999px;
   background:linear-gradient(135deg,#4f46e5,#8b5cf6);
   color:#fff;
   font-size:13px;
   line-height:1.2;
+  text-align:center;
   box-shadow:0 3px 9px rgba(79,70,229,.22);
-}
-body.dark .cb-learning-multiple strong{
-  color:#fff;
-  background:linear-gradient(135deg,#6366f1,#a855f7);
 }
 .cb-learning-tip{
   margin-top:9px;
@@ -461,29 +478,109 @@ body.dark .cb-learning-multiple strong{
   font-size:12px;
   line-height:1.5;
 }
-
-/* Table learning: compact results and desktop two-column workspace */
-.cb-table-workspace{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,.92fr);gap:10px;align-items:start;min-width:0}
-.cb-table-main,.cb-table-sidebar{display:grid;gap:10px;min-width:0}
-.cb-learning-multiple{display:grid;grid-template-columns:max-content 18px minmax(48px,max-content);justify-content:start;align-items:center;gap:10px;padding:8px 11px;min-height:38px}
-.cb-learning-multiple::after{content:'=';grid-column:2;grid-row:1;color:var(--muted);font-weight:800;text-align:center}
-.cb-learning-multiple span{grid-column:1;grid-row:1;white-space:nowrap}
-.cb-learning-multiple strong{grid-column:3;grid-row:1;min-width:48px;text-align:center;margin-left:0}
-.cb-table-side-card h3{font-size:15px;margin:0 0 10px;color:var(--text)}
-.cb-table-side-card ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.cb-table-side-card li{font-size:13px;line-height:1.5;color:var(--text)}
-.cb-table-nav{width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) 38px;align-items:center;gap:10px;text-align:left;padding:9px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--text);cursor:pointer}
-.cb-table-nav:disabled{opacity:.45;cursor:not-allowed}
-.cb-table-nav-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:var(--card);font-size:22px;font-weight:900}
-.cb-table-nav span:nth-child(2){min-width:0;display:grid;gap:3px}
-.cb-table-nav b{font-size:13px}.cb-table-nav small{font-size:11px;color:var(--muted)}
-.cb-table-nav>strong{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,var(--p),var(--p2));color:white;font-size:19px}
-.cb-table-practice{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--soft);color:var(--text);font-size:13px;text-align:left;cursor:pointer}
-.cb-table-practice strong{color:var(--p);font-size:18px}
-@media(min-width:900px){.cb-table-sidebar{position:sticky;top:10px;align-self:start}}
-@media(max-width:899px){.cb-table-workspace{grid-template-columns:minmax(0,1fr)}.cb-table-sidebar{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.cb-table-sidebar{grid-template-columns:minmax(0,1fr)}.cb-learning-multiple{padding:9px 11px}}
-
+.cb-table-workspace{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) minmax(280px,.92fr);
+  gap:10px;
+  align-items:start;
+  min-width:0;
+}
+.cb-table-main,.cb-table-sidebar{
+  display:grid;
+  gap:10px;
+  min-width:0;
+}
+.cb-table-side-card h3{
+  font-size:15px;
+  margin:0 0 10px;
+  color:var(--text);
+}
+.cb-table-side-card ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:grid;
+  gap:8px;
+}
+.cb-table-side-card li{
+  font-size:13px;
+  line-height:1.5;
+  color:var(--text);
+}
+.cb-table-nav{
+  width:100%;
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr) 38px;
+  align-items:center;
+  gap:10px;
+  text-align:left;
+  padding:9px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--soft);
+  color:var(--text);
+  cursor:pointer;
+}
+.cb-table-nav:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+.cb-table-nav-icon{
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:linear-gradient(145deg,#e5f3fb,#dce9f8);
+  color:#245a88;
+  font-family:Arial,sans-serif;
+  font-size:23px;
+  font-weight:900;
+  line-height:1;
+  letter-spacing:-1px;
+}
+.cb-table-nav-prev-icon{
+  font-size:21px;
+  font-weight:900;
+  text-shadow:0 1px 0 rgba(255,255,255,.18);
+}
+.cb-table-nav span:nth-child(2){
+  min-width:0;
+  display:grid;
+  gap:3px;
+}
+.cb-table-nav b{font-size:13px}
+.cb-table-nav small{font-size:11px;color:var(--muted)}
+.cb-table-nav>strong{
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:linear-gradient(135deg,var(--p),var(--p2));
+  color:#fff;
+  font-size:19px;
+}
+.cb-table-practice{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:8px;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:var(--soft);
+  color:var(--text);
+  font-size:13px;
+  text-align:left;
+  cursor:pointer;
+}
+.cb-table-practice strong{
+  color:var(--p);
+  font-size:18px;
+}
 .btn{
   width:100%;
   min-height:46px;
@@ -530,8 +627,132 @@ body.dark .cb-learning-multiple strong{
   margin:7px 0 0;
 }
 .learning-root:has(#cbLearningTablesScreen:not([hidden])) > .cb-learning-faq,
+.learning-root:has(#cbLearningPowersScreen:not([hidden])) > .cb-learning-faq,
 .learning-root:has(#cbLearningLessonScreen:not([hidden])) > .cb-learning-faq{
   display:none!important;
+}
+.cb-learning-extra-list{
+  margin:10px 0 0;
+  padding-left:22px;
+  display:grid;
+  gap:9px;
+  line-height:1.6;
+}
+.cb-learning-extra-list li{
+  padding-left:3px;
+  color:var(--text);
+}
+.cb-learning-extra p{
+  line-height:1.65;
+}
+.cb-learning-extra{
+  margin-top:10px;
+}
+.cb-table-nav:focus-visible,.cb-learning-table-chip:focus-visible,.cb-learning-range:focus-visible,.cb-learning-power-range:focus-visible{
+  outline:2px solid #62cce8;
+  outline-offset:3px;
+}
+
+/* Consolidated Dark Theme */
+body.dark{
+  --bg:#0b1224;
+  --card:#121e35;
+  --soft:#192943;
+  --text:#edf2fb;
+  --muted:#aab8ce;
+  --line:#344866;
+  --p:#9250dc;
+  --p2:#b04bc9;
+  color-scheme:dark;
+  background-color:#0b1224;
+  background-image:radial-gradient(ellipse at 8% 0%,rgba(105,72,255,.11),transparent 38%),radial-gradient(ellipse at 95% 18%,rgba(0,190,220,.07),transparent 34%),linear-gradient(145deg,#0b1224,#101a30 55%,#151329);
+}
+body.dark .learning-root{color:#f5f7ff}
+body.dark .card,body.dark .folder-card,body.dark .cb-learning-tables-head,
+body.dark .cb-learning-range-card,body.dark .cb-learning-table-focus{
+  background:linear-gradient(145deg,rgba(18,31,61,.97),rgba(12,23,48,.98));
+  border:1px solid rgba(105,151,225,.48);
+  box-shadow:0 0 0 1px rgba(93,112,255,.07),0 8px 22px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.045);
+}
+body.dark .folder-card:before{
+  width:3px;
+  opacity:.9;
+  filter:drop-shadow(0 0 6px var(--folder-accent,#8b5cf6));
+}
+body.dark .folder-card .section-title,body.dark .cb-learning-tables-head h2,
+body.dark .cb-learning-focus-title h3,body.dark .cb-learning-section-title,
+body.dark .cb-learning-lesson-screen h3{color:#f7f8ff}
+body.dark .folder-card .section-subtitle,body.dark .cb-learning-tables-head p,
+body.dark .cb-learning-count{color:#b7c5e2}
+body.dark .mod{
+  border:1px solid color-mix(in srgb,var(--mod-accent,#8b5cf6) 55%,#344b78);
+  background:linear-gradient(145deg,rgba(25,40,76,.98),color-mix(in srgb,var(--mod-accent,#8b5cf6) 15%,#111d3b));
+  box-shadow:0 5px 14px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+body.dark .mod>span{
+  background:rgba(255,255,255,.06);
+}
+body.dark .mod:hover{
+  transform:translateY(-2px);
+  border-color:var(--mod-accent,#a855f7);
+  box-shadow:0 0 14px color-mix(in srgb,var(--mod-accent,#a855f7) 22%,transparent);
+}
+body.dark .cb-learning-back,body.dark .btn{
+  background:linear-gradient(120deg,#8546f5,#bd39e8 55%,#635bff);
+  box-shadow:0 0 13px rgba(159,76,255,.28),0 5px 14px rgba(0,0,0,.22);
+}
+body.dark .cb-learning-range,body.dark .cb-learning-table-chip, body.dark .cb-learning-power-range{
+  color:#eaf1ff;
+  background:linear-gradient(145deg,#192d50,#142541);
+  border:1px solid #405b88;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+body.dark .cb-learning-range.active,body.dark .cb-learning-table-chip.active, body.dark .cb-learning-power-range.active{
+  background:linear-gradient(120deg,#8243d2,#a943bd 55%,#5754cf);
+  border-color:#c58ce8;
+  box-shadow:0 0 0 1px rgba(231,178,255,.12),0 0 10px rgba(177,67,255,.22);
+  color:#fff;
+}
+body.dark .cb-learning-multiple,body.dark .cb-table-nav,body.dark .cb-table-practice{
+  background:linear-gradient(100deg,#172b4d,#122442);
+  border:1px solid #45618f;
+  color:#f4f7ff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045);
+}
+body.dark .cb-learning-multiple strong,body.dark .cb-table-nav>strong{
+  background:linear-gradient(120deg,#8243d2,#ad43bd);
+  box-shadow:0 0 8px rgba(191,70,255,.18);
+  color:#fff;
+}
+body.dark .cb-table-nav-icon{
+  background:linear-gradient(145deg,#0879b5,#0799bd);
+  color:#fff;
+  box-shadow:0 0 7px rgba(0,190,255,.12);
+}
+body.dark .cb-table-practice strong{
+  color:#df8cff;
+  text-shadow:0 0 9px rgba(196,88,255,.32);
+}
+body.dark .cb-lesson-equation,body.dark .cb-learning-tip{
+  background:linear-gradient(120deg,#172b4d,#172343);
+  border-color:#405b88;
+  color:#dce8ff;
+}
+body.dark .cb-learning-focus-badge{
+  background:linear-gradient(120deg,#8b42ed,#d13de2);
+  box-shadow:0 0 10px rgba(191,70,255,.25);
+}
+body.dark .cb-learning-faq details{border-color:#344b78}
+body.dark button:focus-visible{outline:2px solid #5fe4ff;outline-offset:3px}
+
+/* Responsive Breakpoints */
+@media(min-width:900px){
+  .cb-table-sidebar{position:sticky;top:10px;align-self:start}
+}
+@media(max-width:899px){
+  .cb-table-workspace{grid-template-columns:minmax(0,1fr)}
+  .cb-table-sidebar{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(min-width:700px){
   .mods{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -549,96 +770,19 @@ body.dark .cb-learning-multiple strong{
   .cb-learning-range-row{grid-template-columns:repeat(3,minmax(0,1fr))}
   .cb-learning-table-picker{grid-template-columns:repeat(5,minmax(0,1fr))}
   .cb-learning-tables-head h2{font-size:19px}
+  .cb-table-sidebar{grid-template-columns:minmax(0,1fr)}
+  .cb-learning-multiple{
+    grid-template-columns:max-content 24px minmax(76px,max-content);
+    column-gap:18px;
+    padding:9px 15px 9px 13px;
+  }
 }
 @media(max-width:360px){
   .cb-learning-range-row{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
-.cb-learning-extra-list{margin:10px 0 0;padding-left:22px;display:grid;gap:9px;line-height:1.6}
-.cb-learning-extra-list li{padding-left:3px;color:var(--text)}
-.cb-learning-extra p{line-height:1.65}
-.cb-learning-extra{margin-top:10px}
-
-
-/* NowPro Learning — soft neon / colourful glass theme */
-body.dark{
-  --bg:#080d20;--card:#101a35;--soft:#172747;--text:#f5f7ff;--muted:#b4c3df;
-  --line:#344b78;--p:#a34cff;--p2:#5b5cff;
-  background-color:#080d20;
-  background-image:radial-gradient(ellipse at 8% 0%,rgba(105,72,255,.17),transparent 38%),radial-gradient(ellipse at 95% 18%,rgba(0,211,255,.11),transparent 34%),linear-gradient(145deg,#080d20,#0c1430 55%,#100d2a);
+@media(prefers-reduced-motion:reduce){
+  .mod,.cb-table-nav,.cb-learning-table-chip,.cb-learning-range,.cb-learning-power-range{transition:none!important}
 }
-body.dark .learning-root{color:#f5f7ff}
-body.dark .card,body.dark .folder-card,body.dark .cb-learning-tables-head,
-body.dark .cb-learning-range-card,body.dark .cb-learning-table-focus{
-  background:linear-gradient(145deg,rgba(18,31,61,.97),rgba(12,23,48,.98));
-  border:1px solid rgba(105,151,225,.48);
-  box-shadow:0 0 0 1px rgba(93,112,255,.07),0 8px 22px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.045);
-}
-body.dark .folder-card:before{width:3px;opacity:.9;filter:drop-shadow(0 0 6px var(--folder-accent,#8b5cf6))}
-body.dark .folder-card .section-title,body.dark .cb-learning-tables-head h2,
-body.dark .cb-learning-focus-title h3,body.dark .cb-learning-section-title,
-body.dark .cb-learning-lesson-screen h3{color:#f7f8ff}
-body.dark .folder-card .section-subtitle,body.dark .cb-learning-tables-head p,
-body.dark .cb-learning-count{color:#b7c5e2}
-body.dark .mod{
-  border:1px solid color-mix(in srgb,var(--mod-accent,#8b5cf6) 55%,#344b78);
-  background:linear-gradient(145deg,rgba(25,40,76,.98),color-mix(in srgb,var(--mod-accent,#8b5cf6) 15%,#111d3b));
-  box-shadow:0 5px 14px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.06);
-  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
-}
-body.dark .mod:hover{transform:translateY(-2px);border-color:var(--mod-accent,#a855f7);box-shadow:0 0 14px color-mix(in srgb,var(--mod-accent,#a855f7) 22%,transparent)}
-body.dark .cb-learning-back,body.dark .btn{
-  background:linear-gradient(120deg,#8546f5,#bd39e8 55%,#635bff);
-  box-shadow:0 0 13px rgba(159,76,255,.28),0 5px 14px rgba(0,0,0,.22);
-}
-body.dark .cb-learning-range,body.dark .cb-learning-table-chip{
-  color:#eaf1ff;background:linear-gradient(145deg,#192d50,#142541);
-  border:1px solid #405b88;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
-}
-body.dark .cb-learning-range.active,body.dark .cb-learning-table-chip.active{
-  background:linear-gradient(120deg,#8d3df0,#c13fe8 55%,#685dff);border-color:#d89aff;
-  box-shadow:0 0 0 1px rgba(231,178,255,.18),0 0 15px rgba(177,67,255,.38);color:#fff;
-}
-body.dark .cb-learning-multiple,body.dark .cb-table-nav,body.dark .cb-table-practice{
-  background:linear-gradient(100deg,#172b4d,#122442);border:1px solid #45618f;color:#f4f7ff;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.045);
-}
-body.dark .cb-learning-multiple strong,body.dark .cb-table-nav>strong{
-  background:linear-gradient(120deg,#8b42ed,#d13de2);box-shadow:0 0 10px rgba(191,70,255,.28);color:#fff;
-}
-body.dark .cb-table-nav-icon{background:linear-gradient(145deg,#087fc8,#08b8e8);color:white;box-shadow:0 0 10px rgba(0,190,255,.18)}
-body.dark .cb-table-practice strong{color:#df8cff;text-shadow:0 0 9px rgba(196,88,255,.32)}
-body.dark .cb-lesson-equation,body.dark .cb-learning-tip{
-  background:linear-gradient(120deg,#172b4d,#172343);border-color:#405b88;color:#dce8ff;
-}
-body.dark .cb-learning-focus-badge{background:linear-gradient(120deg,#8b42ed,#d13de2);box-shadow:0 0 10px rgba(191,70,255,.25)}
-body.dark .cb-learning-faq details{border-color:#344b78}
-body.dark button:focus-visible{outline:2px solid #5fe4ff;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){body.dark .mod{transition:none}}
-
-
-/* Final table-picker and multiplication-row refinements */
-.cb-learning-table-chip{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:5px 7px;}
-.cb-learning-table-chip.active{padding-right:20px;}
-.cb-learning-table-chip.active::after{content:'✓';position:absolute;top:3px;right:3px;display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#fff;color:#7c3aed;font-size:10px;font-weight:1000;line-height:1;box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 8px rgba(255,255,255,.28);}
-.cb-learning-multiple{grid-template-columns:max-content 24px minmax(76px,max-content);column-gap:22px;padding-left:15px;padding-right:18px;}
-.cb-learning-multiple strong{min-width:60px;padding:6px 13px;}
-@media(max-width:520px){
-  .cb-learning-multiple{grid-template-columns:max-content 24px minmax(76px,max-content);column-gap:18px;padding-left:13px;padding-right:15px;}
-}
-
-/* Navigation icon consistency + accessible keyboard table navigation */
-.cb-table-nav-icon{font-family:Arial,sans-serif;font-size:23px;font-weight:900;line-height:1;letter-spacing:-1px}
-.cb-table-nav-prev-icon{font-size:21px;font-weight:900;text-shadow:0 1px 0 rgba(255,255,255,.18)}
-.cb-table-nav:focus-visible,.cb-learning-table-chip:focus-visible,.cb-learning-range:focus-visible{outline:2px solid #62cce8;outline-offset:3px}
-body.dark{--bg:#0b1224;--card:#121e35;--soft:#192943;--text:#edf2fb;--muted:#aab8ce;--line:#344866;--p:#9250dc;--p2:#b04bc9}
-body.dark{background-image:radial-gradient(ellipse at 8% 0%,rgba(105,72,255,.11),transparent 38%),radial-gradient(ellipse at 95% 18%,rgba(0,190,220,.07),transparent 34%),linear-gradient(145deg,#0b1224,#101a30 55%,#151329)}
-body.dark .cb-learning-range.active,body.dark .cb-learning-table-chip.active{background:linear-gradient(120deg,#8243d2,#a943bd 55%,#5754cf);border-color:#c58ce8;box-shadow:0 0 0 1px rgba(231,178,255,.12),0 0 10px rgba(177,67,255,.22);color:#fff}
-body.dark .cb-learning-multiple strong,body.dark .cb-table-nav>strong{background:linear-gradient(120deg,#8243d2,#ad43bd);box-shadow:0 0 8px rgba(191,70,255,.18);color:#fff}
-body.dark .cb-table-nav-icon{background:linear-gradient(145deg,#0879b5,#0799bd);color:#fff;box-shadow:0 0 7px rgba(0,190,255,.12)}
-body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dce9f8);color:#245a88}
-@media(prefers-reduced-motion:reduce){.cb-table-nav,.cb-learning-table-chip,.cb-learning-range{transition:none!important}}
-
 </style>
 </head>
 <body>
@@ -658,6 +802,11 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
       <div class="folder-body">
         <div class="mods">
           <button type="button" class="mod mod-blue cb-learning-tables-entry" id="cbLearningTablesEntry" aria-controls="cbLearningTablesScreen"><span>🔢</span><b id="learnTablesTitle">Tables</b><small id="learnTablesText">Learn tables 1–60</small></button>
+          
+          <button type="button" class="mod mod-sky cb-learning-powers-entry" id="cbLearningPowersEntry" aria-controls="cbLearningPowersScreen">
+            <span>^</span><b id="learnPowersTitle">Powers (Exponents)</b><small id="learnPowersText">Learn powers of n</small>
+          </button>
+
           <button type="button" class="mod mod-purple" data-learning-tool="addition" aria-controls="cbLearningLessonScreen"><span>＋</span><b>Addition</b><small>Learn the method and examples</small></button>
           <button type="button" class="mod mod-orange" data-learning-tool="subtraction" aria-controls="cbLearningLessonScreen"><span>−</span><b>Subtraction</b><small>Learn the method and examples</small></button>
           <button type="button" class="mod mod-green" data-learning-tool="multiplication" aria-controls="cbLearningLessonScreen"><span>×</span><b>Multiplication</b><small>Learn the method and examples</small></button>
@@ -733,6 +882,50 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
     </div>
   </div>
 
+  <div class="cb-learning-tables-screen" id="cbLearningPowersScreen" hidden aria-hidden="true">
+    <div class="cb-learning-tables-head">
+      <button class="cb-learning-back" id="cbLearningPowersBack" type="button" aria-label="Back to learning">‹</button>
+      <div>
+        <div class="cb-learning-kicker">^ LEARNING</div>
+        <h2>Powers (Exponents)</h2>
+        <p>Powers of numbers from 1 to 50: choose a range, then a number.</p>
+      </div>
+    </div>
+    <div class="cb-table-workspace">
+      <div class="cb-table-main">
+        <div class="cb-learning-range-card">
+          <div class="cb-learning-section-title" id="cbLearningPowerRangeLabel">Number Range</div>
+          <div class="cb-learning-range-row" role="group" aria-label="Number range">
+            <button type="button" class="cb-learning-power-range active" data-power-range="1-10">1–10</button>
+            <button type="button" class="cb-learning-power-range" data-power-range="11-20">11–20</button>
+            <button type="button" class="cb-learning-power-range" data-power-range="21-30">21–30</button>
+            <button type="button" class="cb-learning-power-range" data-power-range="31-40">31–40</button>
+            <button type="button" class="cb-learning-power-range" data-power-range="41-50">41–50</button>
+          </div>
+        </div>
+        <div class="cb-learning-range-card">
+          <div class="cb-learning-section-title"><span id="cbLearningPowerRangeTitle">Numbers 1–10</span><span class="cb-learning-count" id="cbLearningPowerRangeCount">10 numbers</span></div>
+          <div class="cb-learning-table-picker" id="cbLearningPowerPicker" role="group"></div>
+        </div>
+        <div class="cb-learning-table-focus" id="cbLearningPowerFocus"></div>
+      </div>
+      <aside class="cb-table-sidebar" aria-label="Powers navigation">
+        <section class="cb-learning-range-card cb-table-side-card">
+          <h3 id="cbPowerQuickTitle">💡 Quick Learning</h3>
+          <ul id="cbPowerQuickList"></ul>
+        </section>
+        <section class="cb-learning-range-card cb-table-side-card">
+          <h3 id="cbPowerNextHeading">➜ Next Number</h3>
+          <button type="button" class="cb-table-nav" id="cbPowerNext"><span class="cb-table-nav-icon">➜</span><span><b id="cbPowerNextName">Power</b><small id="cbPowerNextSub">Next number</small></span><strong>➜</strong></button>
+        </section>
+        <section class="cb-learning-range-card cb-table-side-card">
+          <h3 id="cbPowerPrevHeading">← Previous Number</h3>
+          <button type="button" class="cb-table-nav" id="cbPowerPrev"><span class="cb-table-nav-icon cb-table-nav-prev-icon" aria-hidden="true">⬅</span><span><b id="cbPowerPrevName">Power</b><small id="cbPowerPrevSub">Previous number</small></span><strong>➜</strong></button>
+        </section>
+      </aside>
+    </div>
+  </div>
+
   <section aria-labelledby="learningFaqTitle" class="card cb-learning-faq" id="cbLearningFaqSection">
     <h2 id="learningFaqTitle">Calculation Practice FAQ</h2>
     <details><summary id="faqQ1">What is NowPro?</summary><p id="faqA1">NowPro is a free web-based practice platform for improving number skills, arithmetic speed and calculation accuracy.</p></details>
@@ -755,16 +948,24 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
   var focusHeading=null;
   var focusTip=null;
 
+  var activePowerRange='1-10';
+  var activePowerTable=2; 
+  var hasRenderedPowers=false;
+  var focusPowerHeading=null;
+  var focusPowerTip=null;
+
   var RANGES={'1-10':[1,10],'11-20':[11,20],'21-30':[21,30],'31-40':[31,40],'41-50':[41,50],'51-60':[51,60]};
   var LEARNING_STATE_KEY='nowpro_learning_view_v2';
+  
   function saveLearningState(){
     try{
-      var tables=$('cbLearningTablesScreen'),lesson=$('cbLearningLessonScreen');
-      var view=tables&&!tables.hidden?'tables':(lesson&&!lesson.hidden?'lesson':'home');
-      var state={view:view,tool:view==='lesson'?activeTool:null,range:activeRange,table:activeTable,version:2};
+      var tables=$('cbLearningTablesScreen'),lesson=$('cbLearningLessonScreen'),powers=$('cbLearningPowersScreen');
+      var view=tables&&!tables.hidden?'tables':(powers&&!powers.hidden?'powers':(lesson&&!lesson.hidden?'lesson':'home'));
+      var state={view:view,tool:view==='lesson'?activeTool:null,range:activeRange,table:activeTable,powerRange:activePowerRange,powerTable:activePowerTable,version:2};
       localStorage.setItem(LEARNING_STATE_KEY,JSON.stringify(state));
     }catch(e){}
   }
+  
   function readLearningState(){
     try{
       var raw=localStorage.getItem(LEARNING_STATE_KEY);
@@ -774,9 +975,15 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
       if(!RANGES[state.range])state.range='1-10';
       state.table=Math.max(1,Math.min(60,parseInt(state.table,10)||1));
       if(state.table<RANGES[state.range][0]||state.table>RANGES[state.range][1]){
-        state.range=Math.floor((state.table-1)/10)*10+1;state.range=state.range+'-'+(Number(state.range)+9);
+        var start=Math.floor((state.table-1)/10)*10+1;
+        state.range=start+'-'+(start+9);
       }
-      if(state.view!=='tables'&&state.view!=='lesson')state.view='home';
+      if(state.powerTable){
+         state.powerTable=Math.max(1,Math.min(50,parseInt(state.powerTable,10)||2));
+         var pstart=Math.floor((state.powerTable-1)/10)*10+1;
+         state.powerRange=pstart+'-'+(pstart+9);
+      }
+      if(state.view!=='tables'&&state.view!=='powers'&&state.view!=='lesson')state.view='home';
       if(state.view==='lesson'&&!LESSONS[state.tool])state.view='home';
       return state;
     }catch(e){return null;}
@@ -792,7 +999,7 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
     cube:{hi:'घन',en:'Cube',gu:'ઘન',mr:'घन',bn:'ঘন',ta:'கனசதுரம்',te:'ఘనం',ur:'مکعب',as:'ঘন'},
     cuberoot:{hi:'घनमूल',en:'Cube Root',gu:'ઘનમૂળ',mr:'घनमूळ',bn:'ঘনমূল',ta:'கனமூலம்',te:'ఘనమూలం',ur:'مکعب جذر',as:'ঘনমূল'},
     mixed:{hi:'मिश्रित गणना',en:'Mixed Calculation',gu:'મિશ્ર ગણતરી',mr:'मिश्र गणित',bn:'মিশ্র গণনা',ta:'கலப்பு கணக்கீடு',te:'మిశ్రమ గణన',ur:'مخلوط حساب',as:'মিশ্ৰ গণনা'},
-    percentage:{hi:'प्रतिशत',en:'Percentage',gu:'ટકાવારી',mr:'टक्केवारी',bn:'শতাংশ',ta:'சதவீதம்',te:'శాతం',ur:'فیصد',as:'শতাংশ'},
+    percentage:{hi:'प्रतिशत',en:'Percentage',gu:'ટકાવારી',mr:'ટक्केवारी',bn:'শতাংশ',ta:'சதவீதம்',te:'శాతం',ur:'فیصد',as:'শতাংশ'},
     fraction:{hi:'भिन्न',en:'Fraction',gu:'અપૂર્ણાંક',mr:'अपूर्णांक',bn:'ভগ্নাংশ',ta:'பின்னம்',te:'భిన్నం',ur:'کسر',as:'ভগ্নাংশ'},
     average:{hi:'औसत',en:'Average',gu:'સરેરાશ',mr:'सरासरी',bn:'গড়',ta:'சராசரி',te:'సగటు',ur:'اوسط',as:'গড়'},
     ratio:{hi:'अनुपात',en:'Ratio',gu:'ગુણોત્તર',mr:'प्रमाण',bn:'অনুপাত',ta:'விகிதம்',te:'నిష్పత్తి',ur:'تناسب',as:'অনুপাত'},
@@ -884,11 +1091,11 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
     en:['Table','Learn tables and calculate faster.','Learn','Tables from 1 to 60: choose a range, then a table.','Back to learning','Table range','Tables {range}','{count} tables','Table of {n}','Multiplying by 1 leaves the number unchanged.','Each answer increases by 2.','Answers end in 0 or 5.','Add a zero to the end of the whole number.','Read each row aloud, then repeat without looking.'],
     gu:['ટેબલ','ટેબલ યાદ કરો અને ગણતરી ઝડપી બનાવો.','શીખો','1 થી 60 સુધીના ઘડિયા: પહેલાં જૂથ, પછી ઘડિયો પસંદ કરો.','શીખવાના પૃષ્ઠ પર પાછા જાઓ','ઘડિયાનું જૂથ','{range} ના ઘડિયા','{count} ઘડિયા','{n} નો ઘડિયો','1 થી ગુણવાથી સંખ્યા બદલાતી નથી.','દરેક આગળનો જવાબ 2 થી વધે છે.','જવાબનો છેલ્લો અંક 0 અથવા 5 હોય છે.','પૂર્ણ સંખ્યાના અંતે 0 ઉમેરો.','દરેક પંક્તિ બોલીને વાંચો, પછી જોયા વિના દોહરાવો.'],
     mr:['टेबल','टेबल पाठ करा आणि गणना वेगाने करा.','शिका','1 ते 60 पर्यंतचे पाढे: आधी गट, मग पाढा निवडा.','शिकण्याच्या पानावर परत जा','पाढ्यांचा गट','{range} चे पाढे','{count} पाढे','{n} चा पाढा','1 ने गुणल्यावर संख्या तीच राहते.','प्रत्येक पुढील उत्तर 2 ने वाढते.','उत्तराचा शेवटचा अंक 0 किंवा 5 असतो.','पूर्ण संख्येच्या शेवटी 0 जोडा.','प्रत्येक ओळ मोठ्याने वाचा, मग न पाहता पुन्हा म्हणा.'],
-    bn:['টেবিল','টেবিল শিখুন ও দ্রুত হিসাব করুন।','শিখুন','1 থেকে 50-এর নামতা: আগে পরিসর, তারপর নামতা বেছে নিন।','শেখার পাতায় ফিরুন','নামতার পরিসর','{range}-এর নামতা','{count}টি নামতা','{n}-এর নামতা','1 দিয়ে গুণ করলে সংখ্যা একই থাকে।','প্রতিটি পরের উত্তর 2 করে বাড়ে।','উত্তরের শেষ অঙ্ক 0 বা 5 হয়।','পূর্ণ সংখ্যার শেষে 0 যোগ করুন।','প্রতিটি সারি জোরে পড়ুন, তারপর না দেখে বলুন।'],
+    bn:['টেবিল','টেবিল শিখুন ও দ্রুত হিসাব করুন।','শিখুন','1 থেকে 60-এর নামতা: আগে পরিসর, তারপর নামতা বেছে নিন।','শেখার পাতায় ফিরুন','নামতার পরিসর','{range}-এর নামতা','{count}টি নামতা','{n}-এর নামতা','1 দিয়ে গুণ করলে সংখ্যা একই থাকে।','প্রতিটি পরের উত্তর 2 করে বাড়ে।','উত্তরের শেষ অঙ্ক 0 বা 5 হয়।','পূর্ণ সংখ্যার শেষে 0 যোগ করুন।','প্রতিটি সারি জোরে পড়ুন, তারপর না দেখে বলুন।'],
     ta:['அட்டவணை','அட்டவணையைக் கற்று வேகமாகக் கணக்கிடுங்கள்.','கற்க','1 முதல் 60 வரை: முதலில் வரம்பு, பிறகு வாய்ப்பாட்டைத் தேர்ந்தெடுக்கவும்.','கற்றல் பக்கத்திற்குத் திரும்பு','வாய்ப்பாட்டு வரம்பு','{range} வாய்ப்பாடுகள்','{count} வாய்ப்பாடுகள்','{n} வாய்ப்பாடு','1 ஆல் பெருக்கினால் எண் மாறாது.','ஒவ்வொரு அடுத்த விடையும் 2 அதிகரிக்கும்.','விடைகள் 0 அல்லது 5 இல் முடியும்.','முழு எண்ணின் இறுதியில் 0 சேர்க்கவும்.','ஒவ்வொரு வரியையும் உரக்கப் படித்து, பார்க்காமல் மீண்டும் சொல்லுங்கள்.'],
     te:['టేబుల్','టేబుల్ నేర్చుకుని వేగంగా లెక్కించండి.','నేర్చుకోండి','1 నుండి 60 వరకు: ముందు పరిధిని, తర్వాత ఎక్కాన్ని ఎంచుకోండి.','నేర్చుకునే పేజీకి తిరిగి వెళ్లండి','ఎక్కాల పరిధి','{range} ఎక్కాలు','{count} ఎక్కాలు','{n} ఎక్కం','1తో గుణిస్తే సంఖ్య మారదు.','ప్రతి తదుపరి జవాబు 2 పెరుగుతుంది.','జవాబులు 0 లేదా 5తో ముగుస్తాయి.','పూర్ణ సంఖ్య చివర 0 చేర్చండి.','ప్రతి వరుసను పైకి చదివి, చూడకుండా మళ్లీ చెప్పండి.'],
-    ur:['ٹیبل','ٹیبل سیکھیں اور تیزی سے حساب کریں۔','سیکھیں','1 سے 50 تک کے پہاڑے: پہلے حد، پھر پہاڑا منتخب کریں۔','سیکھنے کے صفحے پر واپس جائیں','پہاڑوں کی حد','{range} کے پہاڑے','{count} پہاڑے','{n} کا پہاڑا','1 سے ضرب دینے پر عدد نہیں بدلتا۔','ہر اگلا جواب 2 سے بڑھتا ہے۔','جواب کا آخری ہندسہ 0 یا 5 ہوتا ہے۔','صحیح عدد کے آخر میں 0 لگائیں۔','ہر سطر بلند آواز سے پڑھیں، پھر دیکھے بغیر دہرائیں۔'],
-    as:['নামতা','নামতা শিকক আৰু দ্ৰুত গণনা কৰক।','শিকক','1ৰ পৰা 50লৈ নামতা: প্ৰথমে পৰিসৰ, তাৰ পিছত নামতা বাছক।','শিকাৰ পৃষ্ঠালৈ উভতি যাওক','নামতাৰ পৰিসৰ','{range}ৰ নামতা','{count}টা নামতা','{n}ৰ নামতা','1ৰে পূৰণ কৰিলে সংখ্যাটো একেই থাকে।','প্ৰতিটো পৰৱৰ্তী উত্তৰ 2কৈ বাঢ়ে।','উত্তৰৰ শেষ অংক 0 বা 5 হয়।','পূৰ্ণ সংখ্যাৰ শেষত 0 যোগ কৰক।','প্ৰতিটো শাৰী সশব্দে পঢ়ক, তাৰ পিছত নোচোৱাকৈ আওৰাওক।']
+    ur:['ٹیبل','ٹیبل سیکھیں اور تیزی سے حساب کریں۔','سیکھیں','1 سے 60 تک کے پہاڑے: پہلے حد، پھر پہاڑا منتخب کریں۔','سیکھنے کے صفحے پر واپس جائیں','پہاڑوں کی حد','{range} کے پہاڑے','{count} پہاڑے','{n} کا پہاڑا','1 سے ضرب دینے پر عدد نہیں بدلتا۔','ہر اگلا جواب 2 سے بڑھتا ہے۔','جواب کا آخری ہندسہ 0 یا 5 ہوتا ہے۔','صحیح عدد کے آخر میں 0 لگائیں۔','ہر سطر بلند آواز سے پڑھیں، پھر دیکھے بغیر دہرائیں۔'],
+    as:['নামতা','নামতা শিকক আৰু দ্ৰুত গণনা কৰক।','শিকক','1ৰ পৰা 60লৈ নামতা: প্ৰথমে পৰিসৰ, তাৰ পিছত নামতা বাছক।','শিকাৰ পৃষ্ঠালৈ উভতি যাওক','নামতাৰ পৰিসৰ','{range}ৰ নামতা','{count}টা নামতা','{n}ৰ নামতা','1ৰে পূৰণ কৰিলে সংখ্যাটো একেই থাকে।','প্ৰতিটো পৰৱৰ্তী উত্তৰ 2কৈ বাঢ়ে।','উত্তৰৰ শেষ অংক 0 বা 5 হয়।','পূৰ্ণ সংখ্যাৰ শেষত 0 যোগ কৰক।','প্ৰতিটো শাৰী সশব্দে পঢ়ক, তাৰ পিছত নোচোৱাকৈ আওৰাওক।']
   };
 
   var LESSONS={
@@ -912,7 +1119,6 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
     fallingcalculation:['गिरती गणना','Falling Calculation','पहले सवाल पहचानें, फिर सही mental method चुनें; speed बाद में बढ़ाएँ।','Identify the operation first and choose a mental method; increase speed gradually.','19 × 5 = (20 × 5) − 5 = 95','समय से पहले सही उत्तर देना लक्ष्य है; अनुमान को exact answer न मानें।','Aim for a correct answer before time runs out; do not treat an estimate as exact.']
   };
 
-  /* Topic-wise learning notes: Hindi and English content. */
   var LESSON_EXTRA={
     addition:{hi:{steps:['इकाई और दहाई को अलग-अलग जोड़ें।','यदि इकाई का योग 10 या अधिक हो, तो carry अगली place value में जोड़ें।','अंत में सभी place values को मिलाकर उत्तर जाँचें।'],more:['बड़ी संख्या में छोटी संख्या जोड़ते समय compensation अपनाएँ: 398 + 27 = 400 + 25 = 425।','तीन संख्याओं में पहले ऐसी जोड़ी चुनें जिसका योग 10, 100 या 1000 बने।'],mistake:'Carry को अगली place value में जोड़ना न भूलें। दशमलव जोड़ते समय decimal points एक सीध में रखें।',practice:['268 + 157 = 425','499 + 236 = 735']},en:{steps:['Add the ones, tens and higher place values separately.','If a column totals 10 or more, carry to the next place.','Combine the place values and verify the result.'],more:['Use compensation: 398 + 27 = 400 + 25 = 425.','For three numbers, pair values that make 10, 100 or 1,000.'],mistake:'Do not forget to carry. For decimals, align the decimal points.',practice:['268 + 157 = 425','499 + 236 = 735']}},
     subtraction:{hi:{steps:['संख्याओं को place value के अनुसार एक-दूसरे के नीचे लिखें।','इकाई से घटाना शुरू करें; जरूरत हो तो अगली place से regroup/borrow करें।','घटाव की जाँच: अंतर + घटाई गई संख्या = मूल संख्या।'],more:['99 घटाना हो तो 100 घटाकर 1 जोड़ें: 564 − 99 = 465।','घटाव को जोड़ से जाँचने की आदत डालें।'],mistake:'Borrow लेने के बाद अगली column की संख्या 1 कम करना न भूलें।',practice:['503 − 278 = 225','800 − 396 = 404']},en:{steps:['Write numbers aligned by place value.','Subtract from the ones; regroup from the next place when needed.','Check: difference + subtrahend = original number.'],more:['For subtracting 99, subtract 100 then add 1: 564 − 99 = 465.','Verify subtraction using addition.'],mistake:'After borrowing, reduce the donor column by one.',practice:['503 − 278 = 225','800 − 396 = 404']}},
@@ -939,26 +1145,31 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
     return UI_PACK[c]?c:'en';
   }
   function isToolOpen(){
-    var ts=$('cbLearningTablesScreen'),ls=$('cbLearningLessonScreen');
-    return !!(ts&&!ts.hidden)||!!(ls&&!ls.hidden);
+    var ts=$('cbLearningTablesScreen'),ls=$('cbLearningLessonScreen'),ps=$('cbLearningPowersScreen');
+    return !!(ts&&!ts.hidden)||!!(ls&&!ls.hidden)||!!(ps&&!ps.hidden);
   }
   var notifyHostQueued=false;
-  function notifyHost(){
+  var lastReportedHeight=0;
+  function notifyHost(force){
     if(notifyHostQueued)return;
     notifyHostQueued=true;
     window.requestAnimationFrame(function(){
       notifyHostQueued=false;
       try{
-        var root=document.documentElement,body=document.body;
-        var h=Math.max(root?root.scrollHeight:0,body?body.scrollHeight:0,root?root.offsetHeight:0,body?body.offsetHeight:0,420);
-        window.parent.postMessage({
-          type:'cb-learning-state',
-          toolOpen:isToolOpen(),
-          activeTool:activeTool||(isToolOpen()?'tables':null),
-          height:h,
-          scrollMode:'parent',
-          restored:hasRestoredState
-        },'*');
+        var panel=$('cbPanelLearning');
+        var h=panel?Math.ceil(panel.getBoundingClientRect().height):420;
+        h=Math.max(h,320);
+        if(force||hasRestoredState||Math.abs(h-lastReportedHeight)>2){
+          lastReportedHeight=h;
+          window.parent.postMessage({
+            type:'cb-learning-state',
+            toolOpen:isToolOpen(),
+            activeTool:activeTool||(isToolOpen()?'tables':null),
+            height:h,
+            scrollMode:'parent',
+            restored:hasRestoredState
+          },'*');
+        }
         hasRestoredState=false;
       }catch(e){}
       saveLearningState();
@@ -1017,7 +1228,7 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
     });
   }
   function updateRenderedTablesText(){
-    var bounds=RANGES[activeRange];
+    var bounds=RANGES[activeRange]||RANGES['1-10'];
     if($('cbLearningRangeTitle'))$('cbLearningRangeTitle').textContent=tTable('rangeTables',{range:activeRange.replace('-','–')});
     if($('cbLearningRangeCount'))$('cbLearningRangeCount').textContent=tTable('count',{count:bounds[1]-bounds[0]+1});
     if(!hasRenderedTables)return;
@@ -1053,16 +1264,17 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
   function chooseTable(n){
     if(n<1||n>60)return;
     activeTable=n;
-    activeRange=Math.floor((n-1)/10)*10+1;
-    activeRange=activeRange+'-'+(activeRange+9);
+    var start=Math.floor((n-1)/10)*10+1;
+    activeRange=start+'-'+(start+9);
     saveLearningState();
-    updateRanges();renderTablePicker();
-    notifyHost();
+    updateRanges();
+    renderTablePicker();
+    notifyHost(true);
   }
   function startTablePractice(mode){
     var table=activeTable,from,to;
     if(mode==='single'){from=table;to=table;}
-    else{var bounds=RANGES[activeRange];from=bounds[0];to=bounds[1];}
+    else{var bounds=RANGES[activeRange]||RANGES['1-10'];from=bounds[0];to=bounds[1];}
     closeTables();
     try{window.parent.postMessage({type:'cb-learning-practice',tool:'tables',mode:mode,table:table,from:from,to:to},'*');}catch(e){}
   }
@@ -1090,7 +1302,7 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
     updateTableSidebar();
   }
   function renderTablePicker(){
-    var bounds=RANGES[activeRange];
+    var bounds=RANGES[activeRange]||RANGES['1-10'];
     if(activeTable<bounds[0]||activeTable>bounds[1])activeTable=bounds[0];
     var picker=$('cbLearningTablePicker');
     if(!picker)return;
@@ -1102,20 +1314,22 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
       picker.appendChild(btn);
     }
     hasRenderedTables=true;
+    updateRanges();
     renderTableFocus();
     updateRenderedTablesText();
     picker.setAttribute('aria-label',tTable('rangeTables',{range:activeRange.replace('-','–')}));
   }
   function openTables(){
-    var grid=$('cbLearningToolGrid'),screen=$('cbLearningTablesScreen'),lesson=$('cbLearningLessonScreen');
-    if(lesson){lesson.hidden=true;lesson.setAttribute('aria-hidden','true');}
-    if(grid){grid.hidden=true;grid.setAttribute('aria-hidden','true');}
+    var grid=$('cbLearningToolGrid'),screen=$('cbLearningTablesScreen'),lesson=$('cbLearningLessonScreen'), powers=$('cbLearningPowersScreen');
+    if(lesson){lesson.hidden=true;}
+    if(powers){powers.hidden=true;}
+    if(grid){grid.hidden=true;}
     if(screen){screen.hidden=false;screen.removeAttribute('aria-hidden');}
     activeTool='tables';
     if(!hasRenderedTables)renderTablePicker();
     saveLearningState();
     try{$('cbLearningTablesBack').focus({preventScroll:true});}catch(e){}
-    notifyHost();
+    notifyHost(true);
   }
   function closeTables(){
     var grid=$('cbLearningToolGrid'),screen=$('cbLearningTablesScreen');
@@ -1124,7 +1338,134 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
     activeTool=null;
     saveLearningState();
     try{$('cbLearningTablesEntry').focus({preventScroll:true});}catch(e){}
-    notifyHost();
+    notifyHost(true);
+  }
+
+  /* Powers View (Exponents) */
+  function updatePowerRanges(){
+    document.querySelectorAll('.cb-learning-power-range').forEach(function(btn){
+      var sel=btn.getAttribute('data-power-range')===activePowerRange;
+      btn.classList.toggle('active',sel);
+    });
+  }
+  
+  function updatePowerPicker(){
+    var picker=$('cbLearningPowerPicker');
+    if(!picker)return;
+    picker.querySelectorAll('[data-power-number]').forEach(function(btn){
+      var n=Number(btn.getAttribute('data-power-number'));
+      var sel=n===activePowerTable;
+      btn.classList.toggle('active',sel);
+    });
+  }
+
+  function updateRenderedPowersText(){
+    var bounds=RANGES[activePowerRange]||RANGES['1-10'];
+    if($('cbLearningPowerRangeTitle'))$('cbLearningPowerRangeTitle').textContent='Powers of ' + activePowerRange.replace('-','–');
+    if($('cbLearningPowerRangeCount'))$('cbLearningPowerRangeCount').textContent=(bounds[1]-bounds[0]+1) + ' numbers';
+    if(!hasRenderedPowers)return;
+    updatePowerPicker();
+    if(focusPowerHeading)focusPowerHeading.textContent='Powers of ' + activePowerTable;
+    updatePowerSidebar();
+  }
+
+  function updatePowerSidebar(){
+    var hi=currentLang==='hi';
+    var quick=$('cbPowerQuickList');
+    if(quick){
+        quick.textContent='';
+        var notes = [
+            (hi ? 'n¹ हमेशा n ही होता है।' : 'n¹ is always n itself.'),
+            (hi ? 'n² का मतलब है n × n' : 'n² means n × n'),
+            (hi ? 'n³ का मतलब है n × n × n' : 'n³ means n × n × n')
+        ];
+        notes.forEach(function(t){var li=node('li','',t);li.insertAdjacentText('afterbegin','✓  ');quick.appendChild(li);});
+    }
+    var next=activePowerTable<50?activePowerTable+1:null,prev=activePowerTable>1?activePowerTable-1:null;
+    var set=function(id,text){var el=$(id);if(el)el.textContent=text;};
+    set('cbPowerNextName',next===null?(hi?'आखिरी':'Last'):(hi?next+' की पावर्स':'Powers of '+next));
+    set('cbPowerPrevName',prev===null?(hi?'पहली':'First'):(hi?prev+' की पावर्स':'Powers of '+prev));
+    if($('cbPowerNext'))$('cbPowerNext').disabled=next===null;
+    if($('cbPowerPrev'))$('cbPowerPrev').disabled=prev===null;
+  }
+
+  function choosePower(n){
+    if(n<1||n>50)return;
+    activePowerTable=n;
+    var start=Math.floor((n-1)/10)*10+1;
+    activePowerRange=start+'-'+(start+9);
+    saveLearningState();
+    updatePowerRanges();
+    renderPowerPicker();
+    notifyHost(true);
+  }
+
+  function renderPowerFocus(){
+    var focus=$('cbLearningPowerFocus');
+    if(!focus)return;
+    focus.textContent='';
+    var title=node('div','cb-learning-focus-title');
+    focusPowerHeading=node('h3','','Powers of ' + activePowerTable);
+    title.appendChild(focusPowerHeading);
+    title.appendChild(node('span','cb-learning-focus-badge','n¹ to n¹⁰'));
+    focus.appendChild(title);
+    
+    var rows=node('div','cb-learning-multiples');
+    rows.setAttribute('dir','ltr');
+    for(var i=1;i<=10;i++){
+      var row=node('div','cb-learning-multiple');
+      row.appendChild(node('span','',activePowerTable+'^'+i));
+      
+      // Use toLocaleString for proper formatting (prevents e notation for larger numbers up to a limit)
+      var val = Math.pow(activePowerTable, i);
+      var displayVal = val.toLocaleString('en-IN'); 
+      
+      row.appendChild(node('strong','',displayVal));
+      rows.appendChild(row);
+    }
+    focus.appendChild(rows);
+    updatePowerSidebar();
+  }
+
+  function renderPowerPicker(){
+    var bounds=RANGES[activePowerRange]||RANGES['1-10'];
+    if(activePowerTable<bounds[0]||activePowerTable>bounds[1])activePowerTable=bounds[0];
+    var picker=$('cbLearningPowerPicker');
+    if(!picker)return;
+    picker.textContent='';
+    for(var n=bounds[0];n<=bounds[1];n++){
+      var btn=node('button','cb-learning-table-chip',String(n));
+      btn.type='button';
+      btn.setAttribute('data-power-number',String(n));
+      picker.appendChild(btn);
+    }
+    hasRenderedPowers=true;
+    updatePowerRanges();
+    renderPowerFocus();
+    updateRenderedPowersText();
+  }
+
+  function openPowers(){
+    var grid=$('cbLearningToolGrid'), screen=$('cbLearningPowersScreen'), ts=$('cbLearningTablesScreen'), ls=$('cbLearningLessonScreen');
+    if(ls){ls.hidden=true;}
+    if(ts){ts.hidden=true;}
+    if(grid){grid.hidden=true;}
+    if(screen){screen.hidden=false;screen.removeAttribute('aria-hidden');}
+    activeTool='powers';
+    if(!hasRenderedPowers)renderPowerPicker();
+    saveLearningState();
+    try{$('cbLearningPowersBack').focus({preventScroll:true});}catch(e){}
+    notifyHost(true);
+  }
+
+  function closePowers(){
+    var grid=$('cbLearningToolGrid'), screen=$('cbLearningPowersScreen');
+    if(screen){screen.hidden=true;screen.setAttribute('aria-hidden','true');}
+    if(grid){grid.hidden=false;}
+    activeTool=null;
+    saveLearningState();
+    try{$('cbLearningPowersEntry').focus({preventScroll:true});}catch(e){}
+    notifyHost(true);
   }
 
   function renderExtraLesson(key,screen){
@@ -1211,12 +1552,14 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
   }
   function openLesson(key,trigger){
     if(key==='tables'){openTables();return;}
+    if(key==='powers'){openPowers();return;}
     if(!LESSONS[key])return;
     activeTool=key;
     previousTrigger=trigger||null;
-    var grid=$('cbLearningToolGrid'),screen=$('cbLearningLessonScreen'),tables=$('cbLearningTablesScreen');
-    if(tables){tables.hidden=true;tables.setAttribute('aria-hidden','true');}
-    if(grid){grid.hidden=true;grid.setAttribute('aria-hidden','true');}
+    var grid=$('cbLearningToolGrid'),screen=$('cbLearningLessonScreen'),tables=$('cbLearningTablesScreen'), powers=$('cbLearningPowersScreen');
+    if(tables){tables.hidden=true;}
+    if(powers){powers.hidden=true;}
+    if(grid){grid.hidden=true;}
     if(screen){
       screen.hidden=false;
       screen.removeAttribute('aria-hidden');
@@ -1225,19 +1568,20 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
       if(b)try{b.focus({preventScroll:true});}catch(e){}
     }
     saveLearningState();
-    notifyHost();
+    notifyHost(true);
   }
   function closeLesson(restoreFocus){
-    var grid=$('cbLearningToolGrid'),screen=$('cbLearningLessonScreen'),tables=$('cbLearningTablesScreen');
+    var grid=$('cbLearningToolGrid'),screen=$('cbLearningLessonScreen'),tables=$('cbLearningTablesScreen'), powers=$('cbLearningPowersScreen');
     if(screen){screen.hidden=true;screen.setAttribute('aria-hidden','true');}
-    if(tables){tables.hidden=true;tables.setAttribute('aria-hidden','true');}
+    if(tables){tables.hidden=true;}
+    if(powers){powers.hidden=true;}
     if(grid){grid.hidden=false;grid.removeAttribute('aria-hidden');}
     activeTool=null;
     saveLearningState();
     if(restoreFocus!==false&&previousTrigger){
       try{previousTrigger.focus({preventScroll:true});}catch(e){}
     }
-    notifyHost();
+    notifyHost(true);
   }
 
   function applyLang(code){
@@ -1268,6 +1612,11 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
     }
     if($('cbLearningRangeLabel'))$('cbLearningRangeLabel').textContent=tTable('range');
     updateRenderedTablesText();
+    
+    // Updates for Powers localization
+    var useHi = (currentLang === 'hi');
+    if($('learnPowersTitle')) $('learnPowersTitle').textContent = (useHi ? 'पावर्स' : 'Powers (Exponents)');
+    if($('learnPowersText')) $('learnPowersText').textContent = (useHi ? 'n की पावर्स सीखें' : 'Learn powers of n');
 
     document.querySelectorAll('[data-learning-tool]').forEach(function(btn){
       var k=btn.getAttribute('data-learning-tool');
@@ -1284,8 +1633,8 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
     if($('faqQ3'))$('faqQ3').textContent=ui.q3;
     if($('faqA3'))$('faqA3').textContent=ui.a3;
 
-    if(activeTool&&activeTool!=='tables')renderLesson();
-    notifyHost();
+    if(activeTool&&activeTool!=='tables'&&activeTool!=='powers')renderLesson();
+    notifyHost(true);
   }
 
   /* Bind events */
@@ -1295,13 +1644,13 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
     var btn=e.target&&e.target.closest?e.target.closest('[data-table-number]'):null;
     if(!btn)return;
     var n=Number(btn.getAttribute('data-table-number'));
-    var bounds=RANGES[activeRange];
+    var bounds=RANGES[activeRange]||RANGES['1-10'];
     if(!Number.isInteger(n)||n<bounds[0]||n>bounds[1])return;
     activeTable=n;
     saveLearningState();
     updatePicker();
     renderTableFocus();
-    notifyHost();
+    notifyHost(true);
   });
   $('cbLearningTablesScreen').addEventListener('click',function(e){
     var btn=e.target&&e.target.closest?e.target.closest('[data-table-range]'):null;
@@ -1313,19 +1662,44 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
     saveLearningState();
     updateRanges();
     renderTablePicker();
-    notifyHost();
+    notifyHost(true);
   });
   $('cbTableNext').addEventListener('click',function(){if(activeTable<60)chooseTable(activeTable+1);});
   $('cbTablePrev').addEventListener('click',function(){if(activeTable>1)chooseTable(activeTable-1);});
   $('cbTablePracticeOne').addEventListener('click',function(){startTablePractice('single');});
   $('cbTablePracticeMixed').addEventListener('click',function(){startTablePractice('mixed');});
+  
+  // Power bindings
+  $('cbLearningPowersEntry').addEventListener('click',function(e){e.preventDefault();openPowers();});
+  $('cbLearningPowersBack').addEventListener('click',function(e){e.preventDefault();closePowers();});
+  $('cbLearningPowerPicker').addEventListener('click',function(e){
+    var btn=e.target&&e.target.closest?e.target.closest('[data-power-number]'):null;
+    if(!btn)return;
+    var n=Number(btn.getAttribute('data-power-number'));
+    choosePower(n);
+  });
+  $('cbLearningPowersScreen').addEventListener('click',function(e){
+    var btn=e.target&&e.target.closest?e.target.closest('[data-power-range]'):null;
+    if(!btn)return;
+    var next=btn.getAttribute('data-power-range');
+    if(!RANGES[next])return;
+    activePowerRange=next;
+    activePowerTable=RANGES[next][0];
+    updatePowerRanges();
+    renderPowerPicker();
+    notifyHost(true);
+  });
+  $('cbPowerNext').addEventListener('click',function(){if(activePowerTable<50)choosePower(activePowerTable+1);});
+  $('cbPowerPrev').addEventListener('click',function(){if(activePowerTable>1)choosePower(activePowerTable-1);});
+
+
   document.querySelectorAll('[data-learning-tool]').forEach(function(btn){
     btn.addEventListener('click',function(){
       openLesson(btn.getAttribute('data-learning-tool'),btn);
     });
   });
   document.querySelectorAll('#cbLearningFaqSection details').forEach(function(d){
-    d.addEventListener('toggle',function(){setTimeout(notifyHost,20);});
+    d.addEventListener('toggle',function(){setTimeout(function(){notifyHost(true);},20);});
   });
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'&&isToolOpen()){
@@ -1337,12 +1711,25 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
     var target=e.target;
     var tag=target&&target.tagName?target.tagName.toLowerCase():'';
     if(tag==='input'||tag==='textarea'||tag==='select'||(target&&target.isContentEditable))return;
+    
     var tableScreen=$('cbLearningTablesScreen');
-    if(!tableScreen||tableScreen.hidden)return;
-    if(e.key==='ArrowLeft'&&activeTable>1){
-      e.preventDefault();chooseTable(activeTable-1);
-    }else if(e.key==='ArrowRight'&&activeTable<60){
-      e.preventDefault();chooseTable(activeTable+1);
+    if(tableScreen&&!tableScreen.hidden){
+        if(e.key==='ArrowLeft'&&activeTable>1){
+          e.preventDefault();chooseTable(activeTable-1);
+        }else if(e.key==='ArrowRight'&&activeTable<60){
+          e.preventDefault();chooseTable(activeTable+1);
+        }
+        return;
+    }
+    
+    var powerScreen=$('cbLearningPowersScreen');
+    if(powerScreen&&!powerScreen.hidden){
+        if(e.key==='ArrowLeft'&&activePowerTable>1){
+          e.preventDefault();choosePower(activePowerTable-1);
+        }else if(e.key==='ArrowRight'&&activePowerTable<50){
+          e.preventDefault();choosePower(activePowerTable+1);
+        }
+        return;
     }
   });
 
@@ -1366,18 +1753,14 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
     if(e.key==='cbLang'&&e.newValue)applyLang(e.newValue);
     if(e.key==='cbDark')applyTheme(e.newValue==='1');
   });
-  window.addEventListener('resize',notifyHost,{passive:true});
+  window.addEventListener('resize',function(){notifyHost(false);},{passive:true});
   if(window.ResizeObserver){
-    var learningResizeObserver=new ResizeObserver(function(){notifyHost();});
-    learningResizeObserver.observe(document.documentElement);
-    learningResizeObserver.observe(document.body);
-  }else if(window.MutationObserver){
-    var learningHeightObserver=new MutationObserver(function(){notifyHost();});
-    learningHeightObserver.observe(document.body,{childList:true,subtree:true,attributes:true,characterData:true});
+    var learningResizeObserver=new ResizeObserver(function(){notifyHost(false);});
+    var panelEl=$('cbPanelLearning');
+    if(panelEl)learningResizeObserver.observe(panelEl);
   }
 
   function boot(){
-    updateRanges();
     var p=new URLSearchParams(location.search);
     var initLang=p.get('lang');
     var initDark=p.get('dark');
@@ -1387,14 +1770,22 @@ body:not(.dark) .cb-table-nav-icon{background:linear-gradient(145deg,#e5f3fb,#dc
       if(initDark===null)initDark=localStorage.getItem('cbDark');
     }catch(e){}
     var savedState=readLearningState();
-    if(savedState){activeRange=savedState.range;activeTable=savedState.table;}
+    if(savedState){
+        activeRange=savedState.range;
+        activeTable=savedState.table;
+        if(savedState.powerRange) activePowerRange=savedState.powerRange;
+        if(savedState.powerTable) activePowerTable=savedState.powerTable;
+    }
+    updateRanges();
+    updatePowerRanges();
     applyTheme(initDark==='1'||initDark==='true');
     applyLang(initLang||'hi');
     if(initTool)openLesson(initTool,null);
     else if(savedState&&savedState.view==='tables'){hasRestoredState=true;renderTablePicker();openTables();}
+    else if(savedState&&savedState.view==='powers'){hasRestoredState=true;renderPowerPicker();openPowers();}
     else if(savedState&&savedState.view==='lesson'){hasRestoredState=true;openLesson(savedState.tool,null);}
     try{window.parent.postMessage({type:'cb-learning-ready'},'*');}catch(e){}
-    setTimeout(notifyHost,50);
+    setTimeout(function(){notifyHost(true);},50);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});
   else boot();
