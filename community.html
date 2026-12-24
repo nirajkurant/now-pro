@@ -29,6 +29,9 @@ html,body{
 html.dark,body.dark{
   background:radial-gradient(circle at 8% 0%,rgba(99,102,241,.045),transparent 28%),radial-gradient(circle at 92% 12%,rgba(168,85,247,.035),transparent 24%),var(--bg);
 }
+html.cb-embedded,html.cb-embedded body:not(.in-chat):not(.in-login){
+  height:auto!important;min-height:0!important;overflow-y:hidden!important;
+}
 html{color-scheme:light}
 html.dark{color-scheme:dark}
 button,input,select{font:inherit}
@@ -1226,13 +1229,25 @@ function escapeHtml(value){
   }[ch]));
 }
 
-function notifyParentResize(){
+let lastNotifiedH = 0;
+let lastResizeW = window.innerWidth || 0;
+try{ if(window.self !== window.top) document.documentElement.classList.add("cb-embedded"); }catch(e){}
+
+function notifyParentResize(force){
   try{
-    if(document.body.classList.contains("in-chat")) return;
-    const h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight, 620);
-    parent.postMessage({type:"cb-community-resize", height: h + 16}, "*");
-    if(window.frameElement && !document.body.classList.contains("in-chat")){
-      window.frameElement.style.height = (h + 16) + "px";
+    if(document.body.classList.contains("in-chat") || document.body.classList.contains("in-login")) return;
+    const target = document.querySelector("main.app") || document.body;
+    if(!target) return;
+    const rect = target.getBoundingClientRect();
+    if(!rect || rect.height < 50) return;
+    const frame = window.frameElement;
+    const borderV = frame ? Math.max(0, (frame.offsetHeight || 0) - (frame.clientHeight || 0)) : 0;
+    const h = Math.max(400, Math.ceil(rect.height) + borderV);
+    if(!force && Math.abs(h - lastNotifiedH) <= 1 && (!frame || Math.abs((frame.offsetHeight || 0) - h) <= 1)) return;
+    lastNotifiedH = h;
+    parent.postMessage({type:"cb-community-resize", height: h}, "*");
+    if(frame && !document.body.classList.contains("in-chat")){
+      frame.style.height = h + "px";
     }
   }catch(e){}
 }
@@ -1467,7 +1482,7 @@ function setChatState(on){
     composer.setAttribute("aria-hidden", on ? "false" : "true");
   }
   if(on) document.body.classList.remove("in-login");
-  else setTimeout(notifyParentResize, 50);
+  else { lastNotifiedH = 0; setTimeout(()=>notifyParentResize(true), 50); }
 }
 
 function openLoginPage(action){
@@ -1672,7 +1687,7 @@ document.querySelectorAll("[data-toggle-folder]").forEach(head=>{
     const collapsed = folder.classList.toggle("collapsed");
     const btn = folder.querySelector(".folder-toggle");
     if(btn) btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
-    notifyParentResize();
+    notifyParentResize(true);
   });
 });
 
@@ -1715,7 +1730,11 @@ $("loginPrimary").addEventListener("click",()=>{
 
 window.addEventListener("resize", ()=>{
   applyIntegratedCopy();
-  notifyParentResize();
+  const w = window.innerWidth || 0;
+  if(w !== lastResizeW){
+    lastResizeW = w;
+    notifyParentResize(true);
+  }
 });
 
 window.addEventListener("message",e=>{
