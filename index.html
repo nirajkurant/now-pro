@@ -2387,6 +2387,231 @@ body{height:auto!important;min-height:100%;overflow-x:clip!important;overflow-y:
   animation-delay: 1.4s !important;
 }
 </style>
+<style id="cb-smart-feedback-v2">
+#feedbackModal{padding:12px!important;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#feedbackModal .feedback-modal{
+  width:min(100%,540px)!important;max-width:540px!important;
+  max-height:min(90dvh,780px)!important;padding:0!important;
+  border-radius:24px!important;overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;text-align:left!important;
+  border:1px solid color-mix(in srgb,var(--p) 28%,var(--line))!important;
+  box-shadow:0 24px 64px rgba(15,23,42,.34)!important;
+  background:var(--card)!important;
+}
+.fb-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 16px 12px;border-bottom:1px solid var(--line);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--p) 10%,var(--card)),var(--soft));
+  flex-shrink:0;
+}
+.fb-head-left{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+.fb-head-icon{
+  width:42px;height:42px;flex:0 0 42px;border-radius:14px;
+  display:grid;place-items:center;font-size:21px;color:#fff;
+  background:linear-gradient(135deg,var(--p),var(--p2));
+  box-shadow:0 6px 16px rgba(79,70,229,.28);
+}
+.fb-head-text{min-width:0;flex:1}
+.fb-head-text h2{margin:0!important;font-size:18px!important;line-height:1.2!important;text-align:left!important}
+.fb-head-text p{margin:3px 0 0!important;font-size:11.5px!important;line-height:1.35!important;color:var(--muted)!important;text-align:left!important}
+.fb-close-btn{
+  width:36px;height:36px;min-height:36px!important;flex:0 0 36px;border-radius:11px;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);
+  font-size:18px;font-weight:900;display:grid;place-items:center;cursor:pointer;
+}
+.fb-close-btn:hover{border-color:var(--bad);color:var(--bad)}
+.fb-tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 16px;
+  background:var(--soft);border-bottom:1px solid var(--line);flex-shrink:0;
+}
+.fb-tab{
+  height:36px;min-height:36px!important;border-radius:10px;border:1px solid transparent;
+  background:transparent;color:var(--muted);font-size:12px;font-weight:850;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
+}
+.fb-tab.active{
+  background:var(--card);color:var(--p);border-color:color-mix(in srgb,var(--p) 32%,var(--line));
+  box-shadow:0 3px 10px rgba(15,23,42,.08);
+}
+.fb-tab-badge{
+  min-width:19px;height:19px;padding:0 6px;border-radius:999px;font-size:10px;font-weight:900;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:color-mix(in srgb,var(--p) 15%,var(--soft));color:var(--p);
+}
+.fb-body{
+  flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;
+}
+.fb-section-label{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:11px;font-weight:850;color:var(--muted);margin:0 0 6px 2px;
+}
+.fb-rate-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.fb-rate-btn{
+  min-height:46px!important;padding:6px 4px;border-radius:13px;border:1.5px solid var(--line);
+  background:var(--soft);color:var(--text);font-size:21px;line-height:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  cursor:pointer;transition:transform .14s ease,border-color .14s ease,background .14s ease;
+}
+.fb-rate-btn small{font-size:9px;font-weight:800;color:var(--muted)}
+.fb-rate-btn.active{
+  border-color:var(--p);background:color-mix(in srgb,var(--p) 14%,var(--card));
+  transform:translateY(-2px);box-shadow:0 6px 16px rgba(79,70,229,.18);
+}
+.fb-rate-btn.active small{color:var(--p)}
+.fb-cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.fb-cat-btn{
+  min-height:40px!important;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--soft);color:var(--text);font-size:12px;font-weight:850;
+  display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
+}
+.fb-cat-btn.active{
+  background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border-color:transparent;
+  box-shadow:0 6px 16px rgba(79,70,229,.24);
+}
+.fb-chips-wrap{display:flex;flex-wrap:wrap;gap:6px}
+.fb-chip{
+  min-height:30px!important;padding:5px 10px;border-radius:999px;border:1px solid var(--line);
+  background:var(--soft);color:var(--text);font-size:11px;font-weight:800;cursor:pointer;
+}
+.fb-chip.active{
+  border-color:var(--p);background:color-mix(in srgb,var(--p) 16%,var(--card));color:var(--p);
+}
+.fb-area-row{display:flex;flex-wrap:wrap;gap:6px}
+.fb-area-pill{
+  min-height:29px!important;padding:4px 10px;border-radius:9px;border:1px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:11px;font-weight:800;cursor:pointer;
+}
+.fb-area-pill.active{
+  border-color:var(--p);background:color-mix(in srgb,var(--p) 12%,var(--card));color:var(--p);
+}
+#feedbackModal textarea,#feedbackModal input[type="text"]{
+  user-select:text!important;-webkit-user-select:text!important;-webkit-touch-callout:default!important;
+}
+#feedbackModal textarea{
+  width:100%;min-height:110px;max-height:240px;resize:vertical;
+  border:2px solid var(--line);border-radius:14px;background:var(--soft);color:var(--text);
+  padding:11px 12px;font-size:13.5px;line-height:1.5;outline:0;
+}
+#feedbackModal textarea:focus,#feedbackModal input[type="text"]:focus{
+  border-color:var(--p);background:var(--card);box-shadow:0 0 0 3px rgba(99,102,241,.16);
+}
+#feedbackModal input[type="text"]{
+  height:42px;min-height:42px!important;border:2px solid var(--line);border-radius:12px;
+  background:var(--soft);color:var(--text);padding:0 12px;font-size:13px;
+}
+.fb-msg-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:5px;font-size:10.5px;color:var(--muted);font-weight:750;
+}
+.fb-draft-tag{color:var(--good);font-weight:850}
+.fb-clear-btn{
+  border:0;background:none;color:var(--muted);font-size:10.5px;font-weight:850;
+  padding:2px 6px;min-height:24px!important;cursor:pointer;text-decoration:underline;
+}
+.fb-diag-box{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:8px 10px;border:1px dashed var(--line);border-radius:12px;background:var(--soft);
+}
+.fb-diag-toggle{
+  display:inline-flex;align-items:center;gap:6px;margin:0!important;
+  font-size:11px!important;font-weight:850!important;color:var(--text)!important;cursor:pointer;
+}
+.fb-diag-toggle input{width:15px!important;height:15px!important;min-height:15px!important;accent-color:var(--p);margin:0}
+.fb-context-chips{display:flex;flex-wrap:wrap;gap:5px;width:100%}
+.fb-ctx-chip{
+  font-size:10px;font-weight:800;color:var(--muted);padding:2px 7px;border-radius:6px;
+  background:var(--card);border:1px solid var(--line);
+}
+.fb-foot{
+  padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);background:var(--card);flex-shrink:0;
+}
+.fb-foot #feedbackStatus{margin:0 0 7px!important;min-height:0!important;font-size:12px!important}
+.fb-foot-actions{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.fb-foot-actions .btn{margin:0!important;height:44px!important;min-height:44px!important;padding:0 14px;border-radius:13px;font-size:13px}
+.fb-copy-icon-btn{width:44px!important;padding:0!important;font-size:17px!important}
+.fb-success{
+  text-align:center;padding:24px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.fb-success-icon{
+  width:62px;height:62px;border-radius:20px;display:grid;place-items:center;font-size:32px;
+  background:color-mix(in srgb,var(--good) 16%,var(--soft));border:2px solid color-mix(in srgb,var(--good) 45%,var(--line));
+  animation:fbPop .35s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes fbPop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.fb-success h3{margin:2px 0 0;font-size:20px;font-weight:950}
+.fb-success p{margin:0;font-size:13px;color:var(--muted);line-height:1.5;max-width:340px}
+.fb-success-summary{
+  width:100%;text-align:left;padding:11px 13px;border-radius:14px;
+  background:var(--soft);border:1px solid var(--line);font-size:12px;line-height:1.5;
+}
+.fb-success-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:6px}
+.fb-success-actions .btn{margin:0!important}
+.fb-history-list{display:flex;flex-direction:column;gap:9px}
+.fb-hist-item{
+  padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:var(--soft);
+  display:flex;flex-direction:column;gap:5px;
+}
+.fb-hist-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fb-hist-badges{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.fb-hist-pill{
+  font-size:10px;font-weight:850;padding:2px 8px;border-radius:999px;
+  background:color-mix(in srgb,var(--p) 14%,var(--card));color:var(--p);
+}
+.fb-hist-pill.sent{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}
+.fb-hist-pill.pending{background:color-mix(in srgb,#f59e0b 18%,var(--card));color:#d97706}
+.fb-hist-time{font-size:10px;color:var(--muted);font-weight:700}
+.fb-hist-msg{font-size:12.5px;line-height:1.45;color:var(--text);white-space:pre-wrap;word-break:break-word}
+.fb-hist-actions{display:flex;gap:6px;margin-top:4px;align-items:center}
+.fb-hist-mini-btn{
+  min-height:28px!important;padding:4px 10px;border-radius:8px;border:1px solid var(--line);
+  background:var(--card);color:var(--text);font-size:11px;font-weight:800;cursor:pointer;
+}
+.fb-hist-mini-btn.retry{border-color:var(--p);color:var(--p)}
+.fb-hist-mini-btn.del{margin-left:auto;color:var(--muted)}
+.fb-hist-mini-btn.del:hover{border-color:var(--bad);color:var(--bad)}
+.fb-empty{text-align:center;padding:28px 12px;color:var(--muted);font-size:13px;line-height:1.5}
+#feedbackModal [hidden]{display:none!important}
+@media(max-width:520px){
+  #feedbackModal{padding:6px!important}
+  #feedbackModal .feedback-modal{border-radius:20px!important;max-height:94dvh!important}
+  .fb-head{padding:12px 13px 10px}
+  .fb-body{padding:12px 13px 14px}
+  .fb-foot{padding:9px 13px calc(10px + env(safe-area-inset-bottom))}
+  .fb-cat-grid{gap:6px}
+  .fb-rate-btn{min-height:42px!important;font-size:19px}
+}
+</style>
+<style id="cb-unified-tab-footer-spacing">
+/* Unified balanced spacing above footer across Home, Practice, Learning and Hub tabs */
+#cbPanelPracticePage > .folder-card:last-of-type,
+#cbPanelLearning,
+#cbPanelCommunity {
+  margin-bottom:0!important;
+  padding-bottom:0!important;
+}
+#cbLearningFrame,
+#cbCommunityFrame {
+  display:block;
+  margin:0;
+}
+body.nowpro-community-chat-open #cbCommunityFrame {
+  border:1px solid var(--line)!important;
+  background:var(--card)!important;
+}
+.site-footer {
+  margin-top:20px!important;
+  margin-bottom:6px!important;
+  padding:16px 10px 8px!important;
+}
+@media (min-width:900px) {
+  .site-footer {
+    margin-top:24px!important;
+    padding:18px 12px 10px!important;
+  }
+}
+</style>
 </head><body>
 <div class="app"><div class="top"><a aria-label="NowPro Home" class="brand nowpro-top-brand" href="#home" onclick="if(window.CB_SET_MAIN_PAGE)window.CB_SET_MAIN_PAGE('home');return false"><img class="np-top-logo" data-np-default-logo="" alt="" aria-hidden="true"><span class="np-top-wordmark">NowPro</span></a><div class="ctrl"><button aria-label="Clock" class="realtime-clock" id="realtimeClock" onclick="openClockSettings()" type="button">--:--:--</button><button type="button" id="cbLanguageButton" class="cb-language-button" aria-label="Choose language" aria-haspopup="dialog" aria-controls="cbLanguageDialog">EN</button><select hidden aria-hidden="true" tabindex="-1" aria-label="Language" id="langSelect" onchange="changeLang(this.value)"><option value="hi">हिंदी</option><option value="en">English</option><option value="gu">ગુજરાતી</option><option value="mr">मराठी</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ur">اردو</option><option value="as">অসমীয়া</option></select><button aria-label="Search" class="cb-top-search-btn" id="cbTopSearchBtn" onclick="toggleTopSearch()" title="Search" type="button"><span aria-hidden="true" class="cb-search-glyph"></span></button><button aria-label="User Menu" class="profile-menu-btn" id="profileMenuBtn" onclick="openProfile()" type="button">👤</button><button aria-label="Theme" id="theme" onclick="toggleTheme()">🌙</button></div></div>
 <div aria-label="Site search" class="cb-top-search-bar" hidden="" id="cbTopSearchBar">
@@ -2471,7 +2696,7 @@ body{height:auto!important;min-height:100%;overflow-x:clip!important;overflow-y:
 </div>
 <article aria-live="polite" class="card cb-article-view" hidden="" id="cbArticleView"></article>
 <div aria-labelledby="cbTabCommunity" class="cb-main-tab-panel" hidden="" id="cbPanelCommunity" role="tabpanel">
-<iframe id="cbCommunityFrame" src="community.html?v=227" scrolling="no" title="Community frontend demo" sandbox="allow-scripts allow-same-origin" style="display:block;width:100%;border:1px solid var(--line);border-radius:20px;background:var(--bg);height:650px;overflow:hidden" loading="lazy"></iframe>
+<iframe id="cbCommunityFrame" src="community.html?v=228" scrolling="no" title="Community frontend demo" sandbox="allow-scripts allow-same-origin" style="display:block;width:100%;border:none;border-radius:20px;background:transparent;min-height:0;overflow:hidden" loading="lazy"></iframe>
 </div>
 <div aria-labelledby="cbTabPracticePage" class="cb-main-tab-panel" hidden="" id="cbPanelPracticePage" role="tabpanel">
 <!-- Practice page heading removed for a cleaner subject-focused layout. -->
@@ -2508,7 +2733,7 @@ body{height:auto!important;min-height:100%;overflow-x:clip!important;overflow-y:
 </div></div></div>
 </div>
 <div aria-labelledby="cbTabLearning" class="cb-main-tab-panel" hidden="" id="cbPanelLearning" role="tabpanel">
-<iframe id="cbLearningFrame" src="learning.html" title="NowPro Learning" sandbox="allow-scripts allow-same-origin" style="display:block;width:100%;border:none;border-radius:20px;background:transparent;min-height:0" loading="lazy"></iframe>
+<iframe id="cbLearningFrame" src="learning.html?v=228" scrolling="no" title="NowPro Learning" sandbox="allow-scripts allow-same-origin" style="display:block;width:100%;border:none;border-radius:20px;background:transparent;min-height:0;overflow:hidden" loading="lazy"></iframe>
 </div></section>
 <section class="screen" id="practice"><button aria-label="Back to Home" class="back" onclick="goHome()"><span id="back">Home पर जाएँ</span></button><div class="card" id="settings"></div><div class="card q"><div class="head"><span class="pill" id="pill"></span><span class="timer-wrap"><button aria-label="Timer information" class="info-practice" onclick="showTimerInfo(this)" title="Timer information" type="button">i</button><span class="timer" id="timer"></span></span></div><div id="question"></div><div class="feedback" id="feedback"></div><div class="stats"><div class="stat"><b id="c">0</b><span id="sc">सही</span></div><div class="stat"><b id="w">0</b><span id="sw">गलत</span></div><div class="stat"><b id="acc">0%</b><span id="sa">सटीकता</span></div></div><div class="streak-live" id="liveStreak">🔥 Streak: 0</div></div><div class="card" id="attemptsCard"></div></section>
 <footer class="site-footer">
@@ -2545,7 +2770,91 @@ body{height:auto!important;min-height:100%;overflow-x:clip!important;overflow-y:
   </div>
 </div>
 <div class="overlay" id="infoPage"><div class="modal info-modal"><div class="mi" id="infoIcon">ℹ️</div><h2 id="infoTitle">About Us</h2><p id="infoBody"></p><button class="btn primary" id="infoClose" onclick="closeInfoPage()" type="button">Close</button></div></div>
-<div class="overlay" id="timeup"><div class="modal timeup-modal"><div class="mi">⏰</div><h2 id="timeTitle"></h2><p id="timeText"></p><div class="result" id="timeResult"></div><div id="timeActions"><button class="btn primary" id="timeOk" onclick="showTimeActions()"></button></div></div></div><div class="overlay" id="futureAIInfo"><div class="modal info-modal"><div class="mi">🔒</div><h2 id="futureAITitle">AI Question Answer</h2><p id="futureAIBody">AI question-answering is planned for a future update. It is locked for now, so no AI/API feature is active on this version.</p><button class="btn secondary" id="futureAIClose" onclick="closeFutureAIInfo()" type="button">OK</button></div></div><div class="overlay" id="feedbackModal"><div class="modal feedback-modal"><div class="mi">💬</div><h2 id="feedbackTitle">Send Feedback</h2><p id="feedbackIntro">Report a problem, suggest an improvement, or share your experience.</p><div class="field"><label id="feedbackTypeLabel">Type</label><select id="feedbackType"><option value="complaint">Complaint / Bug</option><option value="suggestion">Suggestion</option><option value="question">Question</option><option value="other">Other</option></select></div><div class="field"><label id="feedbackMessageLabel">Message</label><textarea id="feedbackMessage" maxlength="2000" placeholder="Describe the problem or suggestion..."></textarea></div><div class="field"><label id="feedbackContactLabel">Contact (optional)</label><input id="feedbackContact" maxlength="100" placeholder="Email / Telegram username" type="text"/></div><div class="feedback-context" id="feedbackContext"></div><div aria-live="polite" class="help" id="feedbackStatus"></div><div class="grid"><button class="btn secondary" id="feedbackCancel" onclick="closeFeedback()" type="button">Cancel</button><button class="btn primary" id="feedbackSend" onclick="submitFeedback()" type="button">Send Feedback</button></div><button class="btn secondary" id="feedbackCopy" onclick="copyFeedbackReport()" type="button">Copy Feedback Report</button></div></div>
+<div class="overlay" id="timeup"><div class="modal timeup-modal"><div class="mi">⏰</div><h2 id="timeTitle"></h2><p id="timeText"></p><div class="result" id="timeResult"></div><div id="timeActions"><button class="btn primary" id="timeOk" onclick="showTimeActions()"></button></div></div></div><div class="overlay" id="futureAIInfo"><div class="modal info-modal"><div class="mi">🔒</div><h2 id="futureAITitle">AI Question Answer</h2><p id="futureAIBody">AI question-answering is planned for a future update. It is locked for now, so no AI/API feature is active on this version.</p><button class="btn secondary" id="futureAIClose" onclick="closeFutureAIInfo()" type="button">OK</button></div></div><div class="overlay" id="feedbackModal" aria-hidden="true"><div class="modal feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+  <div class="fb-head">
+    <div class="fb-head-left">
+      <div class="fb-head-icon">💬</div>
+      <div class="fb-head-text">
+        <h2 id="feedbackTitle">Smart Feedback</h2>
+        <p id="feedbackIntro">Tell us what works or what we can improve in seconds.</p>
+      </div>
+    </div>
+    <button class="fb-close-btn" id="feedbackCloseX" onclick="closeFeedback()" type="button" aria-label="Close">✕</button>
+  </div>
+  <div class="fb-tabs" role="tablist">
+    <button class="fb-tab active" id="fbTabForm" type="button" role="tab" aria-selected="true">✍️ <span id="fbTabFormText">New Feedback</span></button>
+    <button class="fb-tab" id="fbTabHistory" type="button" role="tab" aria-selected="false">🕒 <span id="fbTabHistoryText">My History</span> <span class="fb-tab-badge" id="fbHistoryCount">0</span></button>
+  </div>
+  <div class="fb-body" id="fbFormView">
+    <div>
+      <div class="fb-section-label"><span id="fbRatingLabel">How is your experience?</span><span id="fbRatingValue"></span></div>
+      <div class="fb-rate-row" id="fbRateRow" role="radiogroup" aria-label="Experience rating">
+        <button class="fb-rate-btn" type="button" data-rate="1" aria-pressed="false"><span>😡</span><small>1</small></button>
+        <button class="fb-rate-btn" type="button" data-rate="2" aria-pressed="false"><span>😕</span><small>2</small></button>
+        <button class="fb-rate-btn" type="button" data-rate="3" aria-pressed="false"><span>😐</span><small>3</small></button>
+        <button class="fb-rate-btn" type="button" data-rate="4" aria-pressed="false"><span>😊</span><small>4</small></button>
+        <button class="fb-rate-btn" type="button" data-rate="5" aria-pressed="false"><span>🤩</span><small>5</small></button>
+      </div>
+    </div>
+    <div>
+      <div class="fb-section-label"><span id="feedbackTypeLabel">Category</span></div>
+      <div class="fb-cat-grid" id="fbCatGrid">
+        <button class="fb-cat-btn active" type="button" data-cat="complaint">🐞 <span id="fbCatBug">Bug / Issue</span></button>
+        <button class="fb-cat-btn" type="button" data-cat="suggestion">💡 <span id="fbCatIdea">Feature Idea</span></button>
+        <button class="fb-cat-btn" type="button" data-cat="question">❓ <span id="fbCatQuestion">Question</span></button>
+        <button class="fb-cat-btn" type="button" data-cat="other">✨ <span id="fbCatOther">Praise / Other</span></button>
+      </div>
+      <select id="feedbackType" hidden aria-hidden="true"><option value="complaint">Complaint / Bug</option><option value="suggestion">Suggestion</option><option value="question">Question</option><option value="other">Other</option></select>
+    </div>
+    <div>
+      <div class="fb-section-label"><span id="fbAreaLabel">Related Section</span></div>
+      <div class="fb-area-row" id="fbAreaRow"></div>
+    </div>
+    <div>
+      <div class="fb-section-label"><span id="fbQuickTagsLabel">Quick Topics (tap to add)</span></div>
+      <div class="fb-chips-wrap" id="fbQuickTags"></div>
+    </div>
+    <div>
+      <div class="fb-section-label"><span id="feedbackMessageLabel">Details</span><span id="fbCharCount">0 / 2000</span></div>
+      <textarea id="feedbackMessage" maxlength="2000" placeholder="Describe the problem or suggestion..."></textarea>
+      <div class="fb-msg-foot">
+        <span class="fb-draft-tag" id="fbDraftNote" hidden>✓ Draft auto-saved</span>
+        <button class="fb-clear-btn" id="fbClearDraftBtn" type="button" hidden>Clear</button>
+      </div>
+    </div>
+    <div>
+      <div class="fb-section-label"><span id="feedbackContactLabel">Contact (optional)</span></div>
+      <input id="feedbackContact" maxlength="100" placeholder="Email / Telegram username" type="text"/>
+    </div>
+    <div class="fb-diag-box">
+      <label class="fb-diag-toggle"><input id="fbIncludeDiag" type="checkbox" checked/> <span id="fbIncludeDiagLabel">Include app &amp; device info (helps fix issues faster)</span></label>
+      <div class="fb-context-chips" id="feedbackContext"></div>
+    </div>
+  </div>
+  <div class="fb-body" id="fbSuccessView" hidden>
+    <div class="fb-success">
+      <div class="fb-success-icon" id="fbSuccessIcon">✅</div>
+      <h3 id="fbSuccessTitle">Thank you!</h3>
+      <p id="fbSuccessDesc">Your feedback has been sent and helps make NowPro better.</p>
+      <div class="fb-success-summary" id="fbSuccessSummary"></div>
+      <div class="fb-success-actions">
+        <button class="btn secondary" id="fbSendAnotherBtn" type="button">Send Another</button>
+        <button class="btn primary" id="fbDoneBtn" onclick="closeFeedback()" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+  <div class="fb-body" id="fbHistoryView" hidden>
+    <div class="fb-history-list" id="fbHistoryList"></div>
+  </div>
+  <div class="fb-foot" id="fbFooterBar">
+    <div aria-live="polite" class="help" id="feedbackStatus"></div>
+    <div class="fb-foot-actions">
+      <button class="btn secondary" id="feedbackCancel" onclick="closeFeedback()" type="button">Cancel</button>
+      <button class="btn primary" id="feedbackSend" onclick="submitFeedback()" type="button">Send Feedback</button>
+      <button class="btn secondary fb-copy-icon-btn" id="feedbackCopy" onclick="copyFeedbackReport()" type="button" title="Copy Feedback Report" aria-label="Copy Feedback Report">📋</button>
+    </div>
+  </div>
+</div></div>
 <script>
 (function () {
   'use strict';
@@ -3307,15 +3616,456 @@ body{height:auto!important;min-height:100%;overflow-x:clip!important;overflow-y:
   }
   var CB_SUPABASE_URL='https://akmnecnvbcyjaforsijz.supabase.co';
   var CB_SUPABASE_KEY='sb_publishable_p92ofrykqrrEx96BGB61Zw_BqsuDPHg';
-  var FEEDBACK_CONFIG={table:'feedback'};
-  function feedbackText(){return {en:{title:'Send Feedback',intro:'Report a problem, suggest an improvement, or share your experience.',type:'Type',message:'Message',contact:'Contact (optional)',cancel:'Cancel',send:'Send Feedback',copy:'Copy Feedback Report',saved:'Feedback report copied.',required:'Please write your feedback.',future:'AI Question Answer is planned for a future update and is locked for now.'},hi:{title:'फीडबैक भेजें',intro:'समस्या बताएं, सुधार सुझाएं या अपना अनुभव साझा करें।',type:'प्रकार',message:'संदेश',contact:'संपर्क (वैकल्पिक)',cancel:'रद्द करें',send:'फीडबैक भेजें',copy:'फीडबैक रिपोर्ट कॉपी करें',saved:'फीडबैक रिपोर्ट कॉपी हो गई।',required:'कृपया अपना feedback लिखें।',future:'AI Question Answer भविष्य के update में आएगा और अभी lock है।'}}[S.lang]||{title:'Send Feedback',intro:'Report a problem, suggest an improvement, or share your experience.',type:'Type',message:'Message',contact:'Contact (optional)',cancel:'Cancel',send:'Send Feedback',copy:'Copy Feedback Report',saved:'Feedback report prepared.',required:'Please write your feedback.',future:'AI Question Answer is planned for a future update and is locked for now.'};}
-  function applyFeedbackLang(){var u=feedbackText();setText('feedbackTitle',u.title);setText('feedbackIntro',u.intro);setText('feedbackTypeLabel',u.type);setText('feedbackMessageLabel',u.message);setText('feedbackContactLabel',u.contact);setText('feedbackCancel',u.cancel);setText('feedbackSend',u.send);setText('feedbackCopy',u.copy);setText('futureAITitle',S.lang==='hi'?'AI Question Answer':'AI Question Answer');setText('futureAIBody',u.future);setText('futureAIClose',S.lang==='hi'?'ठीक है':'OK');}
-  function openFeedback(){hidePracticeKeyboard();applyFeedbackLang();var c=$('feedbackContext');if(c)c.textContent=(S.lang==='hi'?'Version: ':'Version: ')+(window.CB_APP_VERSION)+' • '+(S.m?moduleLabel(S.m):'Home')+(S.diff?' • '+S.diff:'');$('feedbackStatus').textContent='';$('feedbackStatus').className='help';$('feedbackModal').className='overlay show';}
-  function closeFeedback(){$('feedbackModal').className='overlay';}
-  function feedbackPayload(){var u=feedbackText(),msg=String(($('feedbackMessage')||{}).value||'').trim(),type=String(($('feedbackType')||{}).value||'other'),contact=String(($('feedbackContact')||{}).value||'').trim();return {version:window.CB_APP_VERSION,tool:S.m?moduleLabel(S.m):'Home',difficulty:S.diff||'',type:type,message:msg,contact:contact,language:S.lang,stamp:new Date().toISOString()};}
-  function feedbackReportText(){var p=feedbackPayload();return 'NowPro Feedback\nVersion: '+p.version+'\nTool: '+p.tool+'\nDifficulty: '+p.difficulty+'\nType: '+p.type+'\nContact: '+(p.contact||'Not provided')+'\nTime: '+p.stamp+'\n\n'+p.message;}
-  async function copyFeedbackReport(){var p=feedbackPayload(),u=feedbackText();if(!p.message){$('feedbackStatus').textContent=u.required;$('feedbackStatus').className='help feedback-status-bad';return;}var text=feedbackReportText();try{await navigator.clipboard.writeText(text);$('feedbackStatus').textContent=u.saved;$('feedbackStatus').className='help feedback-status-good';}catch(e){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');$('feedbackStatus').textContent=u.saved;$('feedbackStatus').className='help feedback-status-good';}catch(x){$('feedbackStatus').textContent=text;$('feedbackStatus').className='help';}document.body.removeChild(ta);}}
-  async function submitFeedback(){var p=feedbackPayload(),u=feedbackText();if(!p.message){$('feedbackStatus').textContent=u.required;$('feedbackStatus').className='help feedback-status-bad';return;}var btn=$('feedbackSend');if(btn)btn.disabled=true;$('feedbackStatus').textContent=S.lang==='hi'?'भेजा जा रहा है…':'Sending…';$('feedbackStatus').className='help';var row={version:p.version,tool:p.tool,difficulty:p.difficulty,category:p.type,message:p.message,contact:p.contact||null,language:p.language,guest_id:(window.CB_SUPABASE&&window.CB_SUPABASE.getVisitorId)?window.CB_SUPABASE.getVisitorId():null};try{var res=await fetch(CB_SUPABASE_URL+'/rest/v1/feedback',{method:'POST',headers:{'Content-Type':'application/json','apikey':CB_SUPABASE_KEY,'Authorization':'Bearer '+CB_SUPABASE_KEY,'Prefer':'return=minimal'},body:JSON.stringify(row)});if(!res.ok){var detail='HTTP '+res.status;try{var er=await res.json();if(er&&er.message)detail=er.message;else if(er&&er.hint)detail=er.hint;}catch(e){}throw new Error(detail);}try{var q=JSON.parse(localStorage.getItem('cbFeedbackQueue')||'[]');q.unshift(p);if(q.length>50)q=q.slice(0,50);localStorage.setItem('cbFeedbackQueue',JSON.stringify(q));}catch(e){}$('feedbackStatus').textContent=S.lang==='hi'?'Feedback सफलतापूर्वक भेज दिया गया।':'Feedback sent successfully.';$('feedbackStatus').className='help feedback-status-good';setTimeout(closeFeedback,900);}catch(e){console.warn('Feedback submission failed:',e);$('feedbackStatus').textContent=(S.lang==='hi'?'Feedback भेजा नहीं जा सका: ':'Could not send feedback: ')+e.message;$('feedbackStatus').className='help feedback-status-bad';}finally{if(btn)btn.disabled=false;}}
+  var FEEDBACK_CONFIG={table:'feedback',draftKey:'cbFeedbackDraft',contactKey:'cbFeedbackLastContact'};
+  var FB_STATE={rating:0,category:'complaint',area:'Home',tags:[],bound:false,tab:'form'};
+  var FB_AREAS=['Home','Practice','Learning','Hub','Smart Calculator','AI Question Answer','Profile / Settings'];
+  var FB_TAGS_BY_CAT={
+    complaint:[
+      {id:'ui',en:'UI / Layout',hi:'UI / लेआउट'},
+      {id:'scroll',en:'Scrolling / Lag',hi:'स्क्रॉलिंग / धीमा'},
+      {id:'wrong-q',en:'Wrong Question / Answer',hi:'गलत प्रश्न / उत्तर'},
+      {id:'keyboard',en:'Keyboard / Input',hi:'कीबोर्ड / इनपुट'},
+      {id:'lang',en:'Translation Issue',hi:'भाषा / अनुवाद'},
+      {id:'login',en:'Login / Saved Data',hi:'लॉगिन / सेव डेटा'}
+    ],
+    suggestion:[
+      {id:'new-tool',en:'New Practice Tool',hi:'नया अभ्यास टूल'},
+      {id:'more-lang',en:'Language Support',hi:'भाषा सुधार'},
+      {id:'theme',en:'Design / Theme',hi:'डिज़ाइन / थीम'},
+      {id:'timer',en:'Timer / Levels',hi:'टाइमर / लेवल'},
+      {id:'hub',en:'Hub / Groups',hi:'हब / ग्रुप्स'},
+      {id:'learning',en:'Learning Notes',hi:'लर्निंग नोट्स'}
+    ],
+    question:[
+      {id:'how-use',en:'How to Practice',hi:'अभ्यास कैसे करें'},
+      {id:'progress',en:'Progress & History',hi:'प्रगति और हिस्ट्री'},
+      {id:'guest-id',en:'Guest ID / Account',hi:'गेस्ट ID / अकाउंट'},
+      {id:'offline',en:'Offline / Mobile',hi:'ऑफ़लाइन / मोबाइल'}
+    ],
+    other:[
+      {id:'love-ui',en:'Clean Design',hi:'बढ़िया डिज़ाइन'},
+      {id:'fast',en:'Fast & Smooth',hi:'तेज़ और स्मूथ'},
+      {id:'exam',en:'Helpful for Exams',hi:'परीक्षा के लिए उपयोगी'},
+      {id:'daily',en:'Daily Practice',hi:'दैनिक अभ्यास'}
+    ]
+  };
+  var FB_I18N={
+    en:{
+      title:'Smart Feedback',intro:'Tell us what works or what we can improve in seconds.',
+      tabForm:'New Feedback',tabHistory:'My History',
+      ratingLabel:'How is your experience?',ratings:['','Needs work','Could be better','Okay','Good!','Awesome!'],
+      type:'Category',catBug:'Bug / Issue',catIdea:'Feature Idea',catQuestion:'Question',catOther:'Praise / Other',
+      areaLabel:'Related Section',quickTagsLabel:'Quick Topics (tap to add)',
+      message:'Details',placeholders:{complaint:'What went wrong? Mention steps if possible...',suggestion:'Share your feature or improvement idea...',question:'Ask your question about NowPro...',other:'Share your thoughts or appreciation...'},
+      contact:'Contact (optional)',contactPh:'Email / Telegram username (for reply)',
+      diagLabel:'Include app & device info (helps fix issues faster)',
+      cancel:'Cancel',send:'Send Feedback',sending:'Sending…',copy:'Copy Feedback Report',
+      saved:'Feedback report copied!',required:'Please write a short message or pick a quick topic.',
+      draftSaved:'✓ Draft auto-saved',clear:'Clear',
+      sentTitle:'Thank you for your feedback!',sentDesc:'We received your feedback and will use it to improve NowPro.',
+      offlineTitle:'Saved offline!',offlineDesc:'No connection right now. Your feedback is safely stored in History so you can retry with 1 tap.',
+      sendAnother:'Send Another',done:'Done',
+      noHistory:'No feedback sent from this device yet.',
+      statusSent:'✓ Sent',statusPending:'⏳ Saved Offline',retryBtn:'🔄 Retry Send',copyBtn:'📋 Copy',
+      future:'AI Question Answer is planned for a future update and is locked for now.'
+    },
+    hi:{
+      title:'स्मार्ट फीडबैक',intro:'कुछ ही सेकंड में समस्या बताएँ, सुझाव दें या अनुभव साझा करें।',
+      tabForm:'नया फीडबैक',tabHistory:'मेरी हिस्ट्री',
+      ratingLabel:'आपका अनुभव कैसा रहा?',ratings:['','सुधार चाहिए','ठीक-ठाक','सही है','अच्छा!','शानदार!'],
+      type:'श्रेणी चुनें',catBug:'समस्या / बग',catIdea:'नया सुझाव',catQuestion:'सवाल',catOther:'प्रशंसा / अन्य',
+      areaLabel:'संबंधित सेक्शन',quickTagsLabel:'त्वरित विषय (टैप करके जोड़ें)',
+      message:'विवरण',placeholders:{complaint:'क्या समस्या आई? संभव हो तो संक्षेप में बताएँ...',suggestion:'अपना नया फीचर या सुधार का सुझाव लिखें...',question:'NowPro से जुड़ा अपना सवाल पूछें...',other:'अपना अनुभव या विचार साझा करें...'},
+      contact:'संपर्क (वैकल्पिक)',contactPh:'ईमेल / टेलीग्राम यूज़रनेम (जवाब के लिए)',
+      diagLabel:'ऐप और डिवाइस जानकारी जोड़ें (समस्या जल्दी ठीक करने में मददगार)',
+      cancel:'रद्द करें',send:'फीडबैक भेजें',sending:'भेजा जा रहा है…',copy:'फीडबैक रिपोर्ट कॉपी करें',
+      saved:'फीडबैक रिपोर्ट कॉपी हो गई!',required:'कृपया थोड़ा संदेश लिखें या कोई त्वरित विषय चुनें।',
+      draftSaved:'✓ ड्राफ्ट सेव है',clear:'साफ़ करें',
+      sentTitle:'आपके फीडबैक के लिए धन्यवाद!',sentDesc:'आपका फीडबैक सफलतापूर्वक मिल गया है। इससे NowPro को बेहतर बनाने में मदद मिलेगी।',
+      offlineTitle:'ऑफ़लाइन सेव हो गया!',offlineDesc:'अभी नेटवर्क उपलब्ध नहीं है। आपका फीडबैक हिस्ट्री में सुरक्षित है — आप 1 टैप में फिर से भेज सकते हैं।',
+      sendAnother:'और भेजें',done:'ठीक है',
+      noHistory:'इस डिवाइस से अभी तक कोई फीडबैक नहीं भेजा गया है।',
+      statusSent:'✓ भेजा गया',statusPending:'⏳ ऑफ़लाइन सेव',retryBtn:'🔄 फिर से भेजें',copyBtn:'📋 कॉपी',
+      future:'AI Question Answer भविष्य के update में आएगा और अभी lock है।'
+    },
+    gu:{title:'સ્માર્ટ ફીડબેક',intro:'સમસ્યા જણાવો, સૂચન આપો અથવા તમારો અનુભવ શેર કરો.',tabForm:'નવો ફીડબેક',tabHistory:'મારો ઇતિહાસ',ratingLabel:'તમારો અનુભવ કેવો રહ્યો?',type:'શ્રેણી',catBug:'સમસ્યા / બગ',catIdea:'નવું સૂચન',catQuestion:'પ્રશ્ન',catOther:'પ્રશંસા / અન્ય',areaLabel:'સંબંધિત વિભાગ',quickTagsLabel:'ઝડપી વિષયો',message:'વિગત',contact:'સંપર્ક (વૈકલ્પિક)',cancel:'રદ કરો',send:'ફીડબેક મોકલો',sending:'મોકલાઈ રહ્યું છે…',sentTitle:'આભાર!',done:'બરાબર'},
+    mr:{title:'स्मार्ट फीडबॅक',intro:'समस्या कळवा, सूचना द्या किंवा तुमचा अनुभव शेअर करा.',tabForm:'नवीन फीडबॅक',tabHistory:'माझा इतिहास',ratingLabel:'तुमचा अनुभव कसा होता?',type:'प्रकार',catBug:'समस्या / बग',catIdea:'नवीन कल्पना',catQuestion:'प्रश्न',catOther:'कौतुक / इतर',areaLabel:'संबंधित विभाग',quickTagsLabel:'जलद विषय',message:'तपशील',contact:'संपर्क (ऐच्छिक)',cancel:'रद्द करा',send:'फीडबॅक पाठवा',sending:'पाठवत आहे…',sentTitle:'धन्यवाद!',done:'ठीक आहे'},
+    bn:{title:'স্মার্ট ফিডব্যাক',intro:'সমস্যা জানান, পরামর্শ দিন বা আপনার অভিজ্ঞতা শেয়ার করুন।',tabForm:'নতুন ফিডব্যাক',tabHistory:'আমার ইতিহাস',ratingLabel:'আপনার অভিজ্ঞতা কেমন ছিল?',type:'বিভাগ',catBug:'সমস্যা / বাগ',catIdea:'নতুন পরামর্শ',catQuestion:'প্রশ্ন',catOther:'প্রশংসা / অন্যান্য',areaLabel:'সংশ্লিষ্ট বিভাগ',quickTagsLabel:'দ্রুত বিষয়',message:'বিস্তারিত',contact:'যোগাযোগ (ঐচ্ছিক)',cancel:'বাতিল',send:'ফিডব্যাক পাঠান',sending:'পাঠানো হচ্ছে…',sentTitle:'ধন্যবাদ!',done:'ঠিক আছে'},
+    ta:{title:'ஸ்மார்ட் கருத்து',intro:'பிரச்சினையைத் தெரிவிக்கவும் அல்லது உங்கள் ஆலோசனையைப் பகிரவும்.',tabForm:'புதிய கருத்து',tabHistory:'எனது வரலாறு',ratingLabel:'உங்கள் அனுபவம் எப்படி இருந்தது?',type:'வகை',catBug:'பிரச்சினை / பிழை',catIdea:'புதிய யோசனை',catQuestion:'கேள்வி',catOther:'பாராட்டு / மற்றவை',areaLabel:'தொடர்புடைய பகுதி',quickTagsLabel:'விரைவு தலைப்புகள்',message:'விவரம்',contact:'தொடர்பு (விருப்பம்)',cancel:'ரத்து',send:'கருத்தை அனுப்பு',sending:'அனுப்புகிறது…',sentTitle:'நன்றி!',done:'முடிந்தது'},
+    te:{title:'స్మార్ట్ ఫీడ్‌బ్యాక్',intro:'సమస్యను తెలియజేయండి లేదా మీ సూచనను పంచుకోండి.',tabForm:'కొత్త ఫీడ్‌బ్యాక్',tabHistory:'నా చరిత్ర',ratingLabel:'మీ అనుభవం ఎలా ఉంది?',type:'వర్గం',catBug:'సమస్య / బగ్',catIdea:'కొత్త ఆలోచన',catQuestion:'ప్రశ్న',catOther:'ప్రశంస / ఇతర',areaLabel:'సంబంధిత విభాగం',quickTagsLabel:'త్వరిత అంశాలు',message:'వివరాలు',contact:'సంప్రదింపు (ఐచ్ఛికం)',cancel:'రద్దు',send:'ఫీడ్‌బ్యాక్ పంపండి',sending:'పంపుతోంది…',sentTitle:'ధన్యవాదాలు!',done:'పూర్తయింది'},
+    ur:{title:'اسمارٹ فیڈبیک',intro:'مسئلہ بتائیں، تجویز دیں یا اپنا تجربہ شیئر کریں۔',tabForm:'نیا فیڈبیک',tabHistory:'میری ہسٹری',ratingLabel:'آپ کا تجربہ کیسا رہا؟',type:'زمرہ',catBug:'مسئلہ / بگ',catIdea:'نئی تجویز',catQuestion:'سوال',catOther:'تعریف / دیگر',areaLabel:'متعلقہ سیکشن',quickTagsLabel:'فوری موضوعات',message:'تفصیل',contact:'رابطہ (اختیاری)',cancel:'منسوخ',send:'فیڈبیک بھیجیں',sending:'بھیجا جا رہا ہے…',sentTitle:'شکریہ!',done:'ٹھیک ہے'},
+    as:{title:'স্মাৰ্ট ফিডবেক',intro:'সমস্যা জনাওক, পৰামৰ্শ দিয়ক বা আপোনাৰ অভিজ্ঞতা শ্বেয়াৰ কৰক।',tabForm:'নতুন ফিডবেক',tabHistory:'মোৰ ইতিহাস',ratingLabel:'আপোনাৰ অভিজ্ঞতা কেনে আছিল?',type:'শ্ৰেণী',catBug:'সমস্যা / বাগ',catIdea:'নতুন পৰামৰ্শ',catQuestion:'প্ৰশ্ন',catOther:'প্ৰশংসা / অন্যান্য',areaLabel:'সংশ্লিষ্ট অংশ',quickTagsLabel:'দ্ৰুত বিষয়',message:'বিৱৰণ',contact:'যোগাযোগ (বৈকল্পিক)',cancel:'বাতিল',send:'ফিডবেক পঠিয়াওক',sending:'পঠোৱা হৈছে…',sentTitle:'ধন্যবাদ!',done:'ঠিক আছে'}
+  };
+  function fbEsc(v){
+    if(typeof window.CB_ESCAPE_HTML==='function')return window.CB_ESCAPE_HTML(v);
+    return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
+  }
+  function feedbackText(){return Object.assign({},FB_I18N.en,FB_I18N[S.lang]||{});}
+  function fbDetectArea(){
+    try{
+      var pr=$('practice');
+      if(pr&&pr.classList.contains('active'))return S.m?'Practice • '+moduleLabel(S.m):'Practice';
+      var calc=$('normalCalculator');if(calc&&calc.classList.contains('show'))return 'Smart Calculator';
+      var ai=$('aiQuestions');if(ai&&ai.classList.contains('show'))return 'AI Question Answer';
+      var pg=document.body.getAttribute('data-cb-page')||'home';
+      if(pg==='practice')return 'Practice';
+      if(pg==='learning')return 'Learning';
+      if(pg==='community')return 'Hub';
+    }catch(e){}
+    return 'Home';
+  }
+  function fbReadQueue(){try{var q=JSON.parse(localStorage.getItem('cbFeedbackQueue')||'[]');return Array.isArray(q)?q:[];}catch(e){return [];}}
+  function fbSaveQueue(q){try{localStorage.setItem('cbFeedbackQueue',JSON.stringify(q.slice(0,50)));}catch(e){}}
+  function fbSaveDraft(){
+    try{
+      var msg=String(($('feedbackMessage')||{}).value||'');
+      if(msg.trim()||FB_STATE.rating||FB_STATE.tags.length){
+        localStorage.setItem(FEEDBACK_CONFIG.draftKey,JSON.stringify({rating:FB_STATE.rating,category:FB_STATE.category,area:FB_STATE.area,tags:FB_STATE.tags,message:msg}));
+        var dn=$('fbDraftNote'),cb=$('fbClearDraftBtn');
+        if(dn)dn.hidden=!msg.trim();
+        if(cb)cb.hidden=!(msg.trim()||FB_STATE.rating||FB_STATE.tags.length);
+      }else{
+        localStorage.removeItem(FEEDBACK_CONFIG.draftKey);
+        if($('fbDraftNote'))$('fbDraftNote').hidden=true;
+        if($('fbClearDraftBtn'))$('fbClearDraftBtn').hidden=true;
+      }
+    }catch(e){}
+  }
+  function fbClearDraft(resetFields){
+    try{localStorage.removeItem(FEEDBACK_CONFIG.draftKey);}catch(e){}
+    if(resetFields){
+      FB_STATE.rating=0;FB_STATE.tags=[];
+      if($('feedbackMessage'))$('feedbackMessage').value='';
+      fbRenderRating();fbRenderQuickTags();fbUpdateCounter();
+    }
+    if($('fbDraftNote'))$('fbDraftNote').hidden=true;
+    if($('fbClearDraftBtn'))$('fbClearDraftBtn').hidden=true;
+  }
+  function fbRestoreDraft(){
+    try{
+      var raw=localStorage.getItem(FEEDBACK_CONFIG.draftKey);
+      if(!raw)return;
+      var d=JSON.parse(raw);
+      if(!d||typeof d!=='object')return;
+      if(d.rating)FB_STATE.rating=Number(d.rating)||0;
+      if(d.category&&['complaint','suggestion','question','other'].indexOf(d.category)!==-1)FB_STATE.category=d.category;
+      if(Array.isArray(d.tags))FB_STATE.tags=d.tags.slice(0,6);
+      if(typeof d.message==='string'&&$('feedbackMessage'))$('feedbackMessage').value=d.message;
+      if($('fbDraftNote'))$('fbDraftNote').hidden=!String(d.message||'').trim();
+      if($('fbClearDraftBtn'))$('fbClearDraftBtn').hidden=!(String(d.message||'').trim()||FB_STATE.rating||FB_STATE.tags.length);
+    }catch(e){}
+  }
+  function fbUpdateCounter(){
+    var ta=$('feedbackMessage'),el=$('fbCharCount');
+    if(!ta||!el)return;
+    var len=ta.value.length;
+    el.textContent=len+' / 2000';
+    el.style.color=len>1800?'var(--bad)':'';
+  }
+  function fbRenderRating(){
+    var u=feedbackText(),row=$('fbRateRow');
+    if(row){
+      row.querySelectorAll('.fb-rate-btn').forEach(function(btn){
+        var r=Number(btn.getAttribute('data-rate'));
+        var on=r===FB_STATE.rating;
+        btn.classList.toggle('active',on);
+        btn.setAttribute('aria-pressed',on?'true':'false');
+      });
+    }
+    var lbl=$('fbRatingValue');
+    if(lbl)lbl.textContent=(FB_STATE.rating&&u.ratings&&u.ratings[FB_STATE.rating])?(FB_STATE.rating+'/5 • '+u.ratings[FB_STATE.rating]):'';
+  }
+  function fbRenderCategory(){
+    var sel=$('feedbackType');
+    if(sel)sel.value=FB_STATE.category;
+    var grid=$('fbCatGrid');
+    if(grid){
+      grid.querySelectorAll('.fb-cat-btn').forEach(function(btn){
+        var on=btn.getAttribute('data-cat')===FB_STATE.category;
+        btn.classList.toggle('active',on);
+        btn.setAttribute('aria-pressed',on?'true':'false');
+      });
+    }
+    var u=feedbackText(),ta=$('feedbackMessage');
+    if(ta&&u.placeholders)ta.placeholder=u.placeholders[FB_STATE.category]||u.placeholders.complaint;
+    fbRenderQuickTags();
+  }
+  function fbRenderAreas(){
+    var row=$('fbAreaRow');if(!row)return;
+    var areas=FB_AREAS.slice();
+    if(FB_STATE.area&&areas.indexOf(FB_STATE.area)===-1)areas.unshift(FB_STATE.area);
+    row.innerHTML='';
+    areas.forEach(function(a){
+      var b=document.createElement('button');
+      b.type='button';b.className='fb-area-pill'+(a===FB_STATE.area?' active':'');
+      b.textContent=a;
+      b.onclick=function(){FB_STATE.area=a;fbRenderAreas();fbRenderContext();fbSaveDraft();};
+      row.appendChild(b);
+    });
+  }
+  function fbRenderQuickTags(){
+    var wrap=$('fbQuickTags');if(!wrap)return;
+    var list=FB_TAGS_BY_CAT[FB_STATE.category]||FB_TAGS_BY_CAT.complaint;
+    var isHi=S.lang==='hi';
+    wrap.innerHTML='';
+    list.forEach(function(tag){
+      var label=isHi?tag.hi:tag.en;
+      var active=FB_STATE.tags.indexOf(tag.en)!==-1;
+      var b=document.createElement('button');
+      b.type='button';b.className='fb-chip'+(active?' active':'');
+      b.textContent=(active?'✓ ':'+ ')+label;
+      b.onclick=function(){
+        var idxTag=FB_STATE.tags.indexOf(tag.en);
+        if(idxTag===-1)FB_STATE.tags.push(tag.en);
+        else FB_STATE.tags.splice(idxTag,1);
+        fbRenderQuickTags();fbSaveDraft();
+      };
+      wrap.appendChild(b);
+    });
+  }
+  function fbDeviceMeta(){
+    var w=window.innerWidth||0,h=window.innerHeight||0;
+    var dev=w<600?'Mobile':(w<960?'Tablet':'Desktop');
+    var theme=document.body.classList.contains('dark')?'Dark':'Light';
+    return dev+' '+w+'x'+h+' • '+theme+' • '+(S.lang||'en').toUpperCase();
+  }
+  function fbRenderContext(){
+    var c=$('feedbackContext');if(!c)return;
+    var inc=!$('fbIncludeDiag')||$('fbIncludeDiag').checked;
+    var items=[window.CB_APP_VERSION,FB_STATE.area||fbDetectArea()];
+    if(inc)items.push(fbDeviceMeta());
+    if(S.diff&&String(FB_STATE.area||'').indexOf('Practice')===0)items.push('Diff: '+S.diff);
+    c.innerHTML=items.map(function(x){return '<span class="fb-ctx-chip">'+fbEsc(x)+'</span>';}).join('');
+  }
+  function fbSwitchTab(tab){
+    FB_STATE.tab=tab;
+    var isForm=tab==='form',isHist=tab==='history',isSucc=tab==='success';
+    if($('fbFormView'))$('fbFormView').hidden=!isForm;
+    if($('fbHistoryView'))$('fbHistoryView').hidden=!isHist;
+    if($('fbSuccessView'))$('fbSuccessView').hidden=!isSucc;
+    if($('fbFooterBar'))$('fbFooterBar').hidden=!isForm;
+    if($('fbTabForm')){
+      $('fbTabForm').classList.toggle('active',!isHist);
+      $('fbTabForm').setAttribute('aria-selected',!isHist?'true':'false');
+    }
+    if($('fbTabHistory')){
+      $('fbTabHistory').classList.toggle('active',isHist);
+      $('fbTabHistory').setAttribute('aria-selected',isHist?'true':'false');
+    }
+    if(isHist)fbRenderHistory();
+  }
+  function fbUpdateHistoryBadge(){
+    var q=fbReadQueue();
+    setText('fbHistoryCount',String(q.length));
+  }
+  function fbFormatTime(iso){
+    try{var d=new Date(iso);return d.toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}catch(e){return iso||'';}
+  }
+  function fbRenderHistory(){
+    var listEl=$('fbHistoryList'),u=feedbackText(),q=fbReadQueue();
+    fbUpdateHistoryBadge();
+    if(!listEl)return;
+    if(!q.length){listEl.innerHTML='<div class="fb-empty">💬<br/>'+fbEsc(u.noHistory)+'</div>';return;}
+    listEl.innerHTML='';
+    q.slice(0,20).forEach(function(item,idxPos){
+      var box=document.createElement('div');box.className='fb-hist-item';
+      var isPending=item.status==='pending';
+      var catLbl=item.type==='complaint'?u.catBug:item.type==='suggestion'?u.catIdea:item.type==='question'?u.catQuestion:u.catOther;
+      var ratingStr=item.rating?(' • '+item.rating+'/5 ⭐'):'';
+      box.innerHTML='<div class="fb-hist-top"><div class="fb-hist-badges"><span class="fb-hist-pill '+(isPending?'pending':'sent')+'">'+fbEsc(isPending?u.statusPending:u.statusSent)+'</span><span class="fb-hist-pill">'+fbEsc(catLbl+ratingStr)+'</span><span class="fb-hist-pill">'+fbEsc(item.tool||'NowPro')+'</span></div><span class="fb-hist-time">'+fbEsc(fbFormatTime(item.stamp))+'</span></div><div class="fb-hist-msg">'+fbEsc(item.rawMessage||item.message||'')+'</div>';
+      var acts=document.createElement('div');acts.className='fb-hist-actions';
+      if(isPending){
+        var rBtn=document.createElement('button');rBtn.type='button';rBtn.className='fb-hist-mini-btn retry';rBtn.textContent=u.retryBtn;
+        rBtn.onclick=function(){fbRetryItem(idxPos,rBtn);};
+        acts.appendChild(rBtn);
+      }
+      var cBtn=document.createElement('button');cBtn.type='button';cBtn.className='fb-hist-mini-btn';cBtn.textContent=u.copyBtn;
+      cBtn.onclick=function(){
+        var txt='NowPro Feedback ('+(item.tool||'Home')+')\n'+(item.message||item.rawMessage||'');
+        if(window.CB_COPY_SHARE_LINK)window.CB_COPY_SHARE_LINK(txt,null);
+        cBtn.textContent='✓';setTimeout(function(){cBtn.textContent=u.copyBtn;},1200);
+      };
+      acts.appendChild(cBtn);
+      var dBtn=document.createElement('button');dBtn.type='button';dBtn.className='fb-hist-mini-btn del';dBtn.textContent='🗑️';dBtn.setAttribute('aria-label','Delete');
+      dBtn.onclick=function(){var cur=fbReadQueue();cur.splice(idxPos,1);fbSaveQueue(cur);fbRenderHistory();};
+      acts.appendChild(dBtn);
+      box.appendChild(acts);
+      listEl.appendChild(box);
+    });
+  }
+  async function fbPostRow(row){
+    var res=await fetch(CB_SUPABASE_URL+'/rest/v1/feedback',{method:'POST',headers:{'Content-Type':'application/json','apikey':CB_SUPABASE_KEY,'Authorization':'Bearer '+CB_SUPABASE_KEY,'Prefer':'return=minimal'},body:JSON.stringify(row)});
+    if(!res.ok){var detail='HTTP '+res.status;try{var er=await res.json();if(er&&er.message)detail=er.message;else if(er&&er.hint)detail=er.hint;}catch(e){}throw new Error(detail);}
+    return true;
+  }
+  async function fbRetryItem(idxPos,btn){
+    var q=fbReadQueue(),item=q[idxPos];if(!item)return;
+    if(btn){btn.disabled=true;btn.textContent='…';}
+    var row={version:item.version||window.CB_APP_VERSION,tool:item.tool||'Home',difficulty:item.difficulty||'',category:item.type||'other',message:item.message||item.rawMessage||'',contact:item.contact||null,language:item.language||S.lang,guest_id:(window.CB_SUPABASE&&window.CB_SUPABASE.getVisitorId)?window.CB_SUPABASE.getVisitorId():null};
+    try{
+      await fbPostRow(row);
+      q[idxPos].status='sent';fbSaveQueue(q);fbRenderHistory();
+    }catch(e){
+      if(btn){btn.disabled=false;btn.textContent=feedbackText().retryBtn;}
+    }
+  }
+  function fbBindOnce(){
+    if(FB_STATE.bound)return;FB_STATE.bound=true;
+    var rateRow=$('fbRateRow');
+    if(rateRow)rateRow.addEventListener('click',function(e){
+      var b=e.target.closest('.fb-rate-btn');if(!b)return;
+      var val=Number(b.getAttribute('data-rate'))||0;
+      FB_STATE.rating=(FB_STATE.rating===val)?0:val;
+      fbRenderRating();fbSaveDraft();
+    });
+    var catGrid=$('fbCatGrid');
+    if(catGrid)catGrid.addEventListener('click',function(e){
+      var b=e.target.closest('.fb-cat-btn');if(!b)return;
+      var c=b.getAttribute('data-cat');if(!c)return;
+      FB_STATE.category=c;FB_STATE.tags=[];
+      fbRenderCategory();fbSaveDraft();
+    });
+    var ta=$('feedbackMessage');
+    if(ta){
+      ta.addEventListener('input',function(){fbUpdateCounter();fbSaveDraft();});
+      ta.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();submitFeedback();}});
+    }
+    var diag=$('fbIncludeDiag');
+    if(diag)diag.addEventListener('change',fbRenderContext);
+    var clr=$('fbClearDraftBtn');
+    if(clr)clr.addEventListener('click',function(){fbClearDraft(true);});
+    if($('fbTabForm'))$('fbTabForm').addEventListener('click',function(){fbSwitchTab('form');});
+    if($('fbTabHistory'))$('fbTabHistory').addEventListener('click',function(){fbSwitchTab('history');});
+    if($('fbSendAnotherBtn'))$('fbSendAnotherBtn').addEventListener('click',function(){fbClearDraft(true);fbSwitchTab('form');if($('feedbackStatus')){$('feedbackStatus').textContent='';$('feedbackStatus').className='help';}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('feedbackModal')&&$('feedbackModal').classList.contains('show'))closeFeedback();});
+  }
+  function applyFeedbackLang(){
+    var u=feedbackText();
+    setText('feedbackTitle',u.title);setText('feedbackIntro',u.intro);
+    setText('fbTabFormText',u.tabForm);setText('fbTabHistoryText',u.tabHistory);
+    setText('fbRatingLabel',u.ratingLabel);setText('feedbackTypeLabel',u.type);
+    setText('fbCatBug',u.catBug);setText('fbCatIdea',u.catIdea);setText('fbCatQuestion',u.catQuestion);setText('fbCatOther',u.catOther);
+    setText('fbAreaLabel',u.areaLabel);setText('fbQuickTagsLabel',u.quickTagsLabel);
+    setText('feedbackMessageLabel',u.message);setText('feedbackContactLabel',u.contact);
+    setText('fbIncludeDiagLabel',u.diagLabel);setText('fbDraftNote',u.draftSaved);setText('fbClearDraftBtn',u.clear);
+    setText('feedbackCancel',u.cancel);setText('feedbackSend',u.send);
+    setText('fbSendAnotherBtn',u.sendAnother);setText('fbDoneBtn',u.done);
+    var cp=$('feedbackCopy');if(cp){cp.title=u.copy;cp.setAttribute('aria-label',u.copy);}
+    var ci=$('feedbackContact');if(ci)ci.placeholder=u.contactPh||ci.placeholder;
+    setText('futureAITitle','AI Question Answer');setText('futureAIBody',u.future);setText('futureAIClose',S.lang==='hi'?'ठीक है':'OK');
+    fbRenderRating();fbRenderCategory();
+  }
+  function openFeedback(){
+    hidePracticeKeyboard();fbBindOnce();
+    FB_STATE.area=fbDetectArea();
+    fbRestoreDraft();
+    applyFeedbackLang();
+    var ci=$('feedbackContact');
+    if(ci&&!ci.value.trim()){
+      try{
+        var savedC=localStorage.getItem(FEEDBACK_CONFIG.contactKey)||'';
+        if(savedC)ci.value=savedC;
+      }catch(e){}
+    }
+    fbRenderAreas();fbRenderContext();fbUpdateCounter();fbUpdateHistoryBadge();
+    fbSwitchTab('form');
+    if($('feedbackStatus')){$('feedbackStatus').textContent='';$('feedbackStatus').className='help';}
+    $('feedbackModal').className='overlay show';
+    $('feedbackModal').setAttribute('aria-hidden','false');
+  }
+  function closeFeedback(){
+    $('feedbackModal').className='overlay';
+    $('feedbackModal').setAttribute('aria-hidden','true');
+  }
+  function feedbackPayload(){
+    var rawMsg=String(($('feedbackMessage')||{}).value||'').trim();
+    var type=String(FB_STATE.category||($('feedbackType')||{}).value||'other');
+    var contact=String(($('feedbackContact')||{}).value||'').trim();
+    var incDiag=!$('fbIncludeDiag')||$('fbIncludeDiag').checked;
+    var metaParts=[];
+    if(FB_STATE.rating)metaParts.push('Rating: '+FB_STATE.rating+'/5');
+    if(FB_STATE.tags.length)metaParts.push('Topics: '+FB_STATE.tags.join(', '));
+    var enriched=rawMsg;
+    if(metaParts.length)enriched='['+metaParts.join(' | ')+']'+(rawMsg?'\n'+rawMsg:'');
+    if(incDiag&&enriched)enriched+='\n\n— '+fbDeviceMeta();
+    return {
+      version:window.CB_APP_VERSION,
+      tool:FB_STATE.area||fbDetectArea(),
+      difficulty:(S.diff&&String(FB_STATE.area||'').indexOf('Practice')===0)?S.diff:'',
+      type:type,
+      rating:FB_STATE.rating,
+      tags:FB_STATE.tags.slice(),
+      rawMessage:rawMsg||(FB_STATE.tags.length?FB_STATE.tags.join(', '):''),
+      message:enriched,
+      contact:contact,
+      language:S.lang,
+      stamp:new Date().toISOString()
+    };
+  }
+  function feedbackReportText(){
+    var p=feedbackPayload();
+    return 'NowPro Smart Feedback\nVersion: '+p.version+'\nSection: '+p.tool+(p.difficulty?'\nDifficulty: '+p.difficulty:'')+'\nCategory: '+p.type+(p.rating?'\nRating: '+p.rating+'/5':'')+(p.tags.length?'\nTopics: '+p.tags.join(', '):'')+'\nContact: '+(p.contact||'Not provided')+'\nTime: '+p.stamp+'\n\n'+(p.rawMessage||p.message);
+  }
+  async function copyFeedbackReport(){
+    var p=feedbackPayload(),u=feedbackText();
+    if(!p.rawMessage&&!p.tags.length&&!p.rating){$('feedbackStatus').textContent=u.required;$('feedbackStatus').className='help feedback-status-bad';return;}
+    var text=feedbackReportText();
+    try{
+      await navigator.clipboard.writeText(text);
+      $('feedbackStatus').textContent=u.saved;$('feedbackStatus').className='help feedback-status-good';
+    }catch(e){
+      var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');$('feedbackStatus').textContent=u.saved;$('feedbackStatus').className='help feedback-status-good';}
+      catch(x){$('feedbackStatus').textContent=text;$('feedbackStatus').className='help';}
+      document.body.removeChild(ta);
+    }
+  }
+  async function submitFeedback(){
+    var p=feedbackPayload(),u=feedbackText();
+    if(!p.rawMessage&&!p.tags.length){
+      $('feedbackStatus').textContent=u.required;
+      $('feedbackStatus').className='help feedback-status-bad';
+      if($('feedbackMessage'))$('feedbackMessage').focus();
+      return;
+    }
+    if(p.contact){try{localStorage.setItem(FEEDBACK_CONFIG.contactKey,p.contact);}catch(e){}}
+    var btn=$('feedbackSend');if(btn)btn.disabled=true;
+    $('feedbackStatus').textContent=u.sending;$('feedbackStatus').className='help';
+    var row={
+      version:p.version,
+      tool:p.tool,
+      difficulty:p.difficulty,
+      category:p.type,
+      message:p.message,
+      contact:p.contact||null,
+      language:p.language,
+      guest_id:(window.CB_SUPABASE&&window.CB_SUPABASE.getVisitorId)?window.CB_SUPABASE.getVisitorId():null
+    };
+    var savedOffline=false;
+    try{
+      await fbPostRow(row);
+      p.status='sent';
+      var q=fbReadQueue();q.unshift(p);fbSaveQueue(q);
+    }catch(e){
+      console.warn('Feedback submission failed, saving offline:',e);
+      savedOffline=true;
+      p.status='pending';
+      var q2=fbReadQueue();q2.unshift(p);fbSaveQueue(q2);
+    }finally{
+      if(btn)btn.disabled=false;
+    }
+    fbClearDraft(true);
+    fbUpdateHistoryBadge();
+    setText('fbSuccessIcon',savedOffline?'📥':'✅');
+    setText('fbSuccessTitle',savedOffline?u.offlineTitle:u.sentTitle);
+    setText('fbSuccessDesc',savedOffline?u.offlineDesc:u.sentDesc);
+    var sum=$('fbSuccessSummary');
+    if(sum){
+      var catLbl=p.type==='complaint'?u.catBug:p.type==='suggestion'?u.catIdea:p.type==='question'?u.catQuestion:u.catOther;
+      sum.innerHTML='<b>'+fbEsc(catLbl)+' • '+fbEsc(p.tool)+'</b>'+(p.rating?(' • '+p.rating+'/5 ⭐'):'')+'<br/>'+fbEsc(p.rawMessage||p.tags.join(', '));
+    }
+    fbSwitchTab('success');
+  }
   function showFutureAIInfo(){hidePracticeKeyboard();applyFeedbackLang();$('futureAIInfo').className='overlay show';}
   function closeFutureAIInfo(){$('futureAIInfo').className='overlay';}
   var aiSelectedFile = null, aiFilePreviewUrl = null, aiSpeechRecognition = null, aiIsListening = false;
@@ -7739,7 +8489,7 @@ body.cb-article-open .app{max-width:1000px!important;width:100%!important;margin
     frameLoaded=true;
     try{
       if(!frame.src || frame.src === 'about:blank'){
-        frame.src = 'community.html?v=227';
+        frame.src = 'community.html?v=228';
       }
     }catch(err){}
   }
@@ -7781,7 +8531,7 @@ body.cb-article-open .app{max-width:1000px!important;width:100%!important;margin
     var uniqueSels=Array.from(new Set(vhSels));
     var css='html.cb-embed-home,html.cb-embed-home body{height:auto!important;min-height:0!important;max-height:none!important;overflow-y:hidden!important;}'
       +'html.cb-embed-home body>div,html.cb-embed-home body>main,html.cb-embed-home body>section,html.cb-embed-home #homePage,html.cb-embed-home .cb-embed-no-vh{height:auto!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important;}'
-      +'html.cb-embed-home #homePage{overflow:visible!important;}';
+      +'html.cb-embed-home,html.cb-embed-home body:not(.in-chat):not(.in-login){background:transparent!important;}'+'html.cb-embed-home body:not(.in-chat):not(.in-login) .app{padding:2px 0 4px!important;}'+'html.cb-embed-home #homePage{overflow:visible!important;}'+'html.cb-embed-home #homePage>.folder-card:last-of-type{margin-bottom:0!important;}';
     if(uniqueSels.length){
       css+=uniqueSels.join(',')+'{height:auto!important;min-height:0!important;max-height:none!important;}';
     }
@@ -7827,7 +8577,7 @@ body.cb-article-open .app{max-width:1000px!important;width:100%!important;margin
     var rect=target.getBoundingClientRect();
     if(!rect||rect.height<50)return 0;
     var borderV=Math.max(0,(frame.offsetHeight||0)-(frame.clientHeight||0));
-    return Math.max(400,Math.ceil(rect.height)+borderV);
+    return Math.max(200,Math.ceil(rect.height)+borderV);
   }
   function sizeFrame(){
     if(!frame||frame.closest('[hidden]'))return;
@@ -7910,7 +8660,7 @@ body.cb-article-open .app{max-width:1000px!important;width:100%!important;margin
     if(e.data.type==='cb-community-ready'){ready=true;last='';lastSheetCount=-1;bindCommunityDomObserver();sync();setTimeout(scheduleSize,120);}
     if((e.data.type==='cb-community-height'||e.data.type==='cb-community-resize')&&!chat&&e.data.height){
       var borderV=e.data.type==='cb-community-height'?Math.max(0,(frame.offsetHeight||0)-(frame.clientHeight||0)):0;
-      var rh=Math.max(400,Math.ceil(Number(e.data.height)||0)+borderV);
+      var rh=Math.max(200,Math.ceil(Number(e.data.height)||0)+borderV);
       if(Math.abs(rh-lastFrameH)>1){lastFrameH=rh;frame.style.height=rh+'px';}
     }
     if(e.data.type==='cb-community-home'&&window.CB_MAIN_NAV)window.CB_MAIN_NAV.activate('home',true);
@@ -8318,7 +9068,7 @@ body.nowpro-learning-tool-open #cbPanelLearning {
         try{history.pushState({__nowproInternal:true,kind:'learning-tool'},'','#learning-tool-'+Date.now().toString(36));}catch(err){}
       }
       if(d.height){
-        frame.style.height=Math.max(480,Math.ceil(Number(d.height)||0)+24)+'px';
+        frame.style.height=Math.max(200,Math.ceil(Number(d.height)||0))+'px';
       }
     }else if(d.type==='cb-learning-practice'&&d.tool){
       document.body.classList.remove('nowpro-learning-tool-open');
